@@ -222,6 +222,19 @@
       pointer-events: none;
       transform: translateX(-50%);
     }
+    /* 同一作者多首诗共用的一条串联主线，颜色比普通引线略深 */
+    .stem.author-link {
+      background: rgba(201, 160, 122, 0.8);
+      border-radius: 2px;
+    }
+    /* 诗卡之间连接线上的小结，强化“同一位作者”的串连感 */
+    .link-knot {
+      position: absolute;
+      border-radius: 50%;
+      background: #c9a07a;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
 
     #markerLayer { pointer-events: none; }
     .marker-overlay {
@@ -450,7 +463,7 @@
       <div class="marker-overlay" id="markerOverlay"></div>
     </div>
     <div class="hint-bar">
-      <span>滚轮缩放 · 拖拽平移 · 双击复位 · 节点上下交替排布</span>
+      <span>滚轮缩放 · 拖拽平移 · 双击复位 · 节点上下交替排布 · 同作者诗卡竖向串联</span>
       <span id="viewHint">当前视野：公元 0–2000</span>
     </div>
     <p class="empty-tip" id="emptyTip">当前筛选条件下没有古诗。</p>
@@ -469,6 +482,7 @@
       var WORLD_W = 4800;
       var WORLD_H = 1600;
       var AXIS_Y = 800;
+      var POEM_GAP = 8; // 同一作者相邻诗卡之间的竖向间距（世界坐标），留出连接线的空间
       var GRADE_CN = ['', '一', '二', '三', '四', '五', '六'];
       var DYNASTY_BANDS = [
         { name: '汉', start: 0, end: 220, color: '#95a5a6' },
@@ -912,7 +926,7 @@
             a.poems.forEach(function (p) {
               var h = screenPoemHeight(p, lod) / s;
               heights.push(h);
-              stackH += h + 6 / s;
+              stackH += h + POEM_GAP;
             });
           } else {
             heights = [(lod === 2 ? 28 : 18) / s];
@@ -946,16 +960,26 @@
 
       function nodeY(layout, poemIndex) {
         var offset = 0;
-        for (var i = 0; i < poemIndex; i++) offset += (layout.heights[i] || 40) + 6;
+        for (var i = 0; i < poemIndex; i++) offset += (layout.heights[i] || 40) + POEM_GAP;
         var h = layout.heights[poemIndex] || layout.heights[0] || 40;
         return AXIS_Y + layout.side * (layout.dist + offset + h / 2);
       }
 
-      function stemHtml(x, y) {
-        var top = Math.min(y, AXIS_Y);
-        var h = Math.abs(y - AXIS_Y);
+      function segHtml(x, y1, y2, extraCls) {
+        var top = Math.min(y1, y2);
+        var h = Math.abs(y1 - y2);
         if (h < 4) return '';
-        return '<div class="stem" style="left:' + x + 'px;top:' + top + 'px;height:' + h + 'px"></div>';
+        return '<div class="stem' + (extraCls ? ' ' + extraCls : '') + '" style="left:' + x + 'px;top:' + top + 'px;height:' + h + 'px"></div>';
+      }
+
+      function stemHtml(x, y) {
+        return segHtml(x, AXIS_Y, y);
+      }
+
+      function knotHtml(x, y) {
+        var d = 5 / Math.max(cam.scale, 0.55);
+        return '<span class="link-knot" style="left:' + x + 'px;top:' + y + 'px;width:' +
+          d.toFixed(2) + 'px;height:' + d.toFixed(2) + 'px"></span>';
       }
 
       function screenMarker(wx, wy, cls, attrs, inner, extraStyle) {
@@ -1014,6 +1038,16 @@
                 );
               }
             } else {
+              // 同一位作者：引线连到第一首诗，诗卡之间再用一条略深的竖线串起来；
+              // 竖线藏在卡片背后，只在诗卡间隙露出，相邻诗卡因此连成一体
+              if (a.poems.length > 1) {
+                stems += segHtml(L.x, nodeY(L, 0), nodeY(L, a.poems.length - 1), 'author-link');
+                for (var k = 1; k < a.poems.length; k++) {
+                  var gapMidY = (nodeY(L, k - 1) + L.side * L.heights[k - 1] / 2 +
+                    nodeY(L, k) - L.side * L.heights[k] / 2) / 2;
+                  stems += knotHtml(L.x, gapMidY);
+                }
+              }
               a.poems.forEach(function (p, i) {
                 var y = nodeY(L, i);
                 if (i === 0) stems += stemHtml(L.x, y);
