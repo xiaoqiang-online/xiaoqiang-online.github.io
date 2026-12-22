@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语文 · 三年级上册学习地图</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #3a3a3a;
+      --red: #c0392b;
+      --tan: #8a6a55;
+      --tan-soft: #a08070;
+      --line: #f0d4c0;
+      --line-soft: #f4e2d3;
+      --paper: #fffaf6;
+      --lw: 188px;
+    }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      color: #333;
+      padding: 0.7rem;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      padding: 0.45rem 0.9rem;
+      background: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #e74c3c;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .back:hover { background: #fef0ec; }
+    .shell {
+      max-width: min(1480px, 98vw);
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 0.9rem 1rem 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.45rem 1rem;
+    }
+    h1 { color: #c0392b; font-size: 1.42rem; }
+    .sub-line { font-size: 0.82rem; color: var(--tan); margin-top: 0.22rem; }
+    .head-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-size: 0.75rem;
+      color: #8a5a2b;
+      background: #fff7ef;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+    }
+    .pill b { color: var(--red); }
+
+    .unit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.55rem 0 0.4rem;
+      align-items: center;
+    }
+    .unit-nav button {
+      font-family: inherit;
+      font-size: 0.82rem;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--tan);
+      border-radius: 999px;
+      padding: 0.26rem 0.72rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .unit-nav button:hover { border-color: #e6b392; color: var(--red); }
+    .unit-nav button.active { background: #e74c3c; border-color: #e74c3c; color: #fff; }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.9rem;
+      font-size: 0.74rem;
+      color: #6b5a4e;
+      margin-bottom: 0.5rem;
+    }
+    .legend-row span { display: inline-flex; align-items: center; gap: 0.28rem; }
+    .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .sw.dashed { background: #fff; border: 1px dashed #c9a07a; }
+    .map-tools { margin-left: auto; display: flex; align-items: center; gap: 0.35rem; }
+    .map-tools button {
+      border: 1px solid #e0b892;
+      background: #fff7ef;
+      color: #8a5a2b;
+      border-radius: 8px;
+      width: 30px;
+      height: 26px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+    .map-tools button:hover { background: #fde8d8; }
+    .map-tools .hint { color: var(--tan-soft); font-size: 0.72rem; }
+
+    .timeline-wrap {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,236,210,0.6), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(252,182,159,0.35), transparent 46%),
+        #fffaf6;
+    }
+    .timeline {
+      position: relative;
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 12px 14px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: #d9b08c #fbf1e8;
+      cursor: grab;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .timeline.dragging { cursor: grabbing; scroll-behavior: auto; }
+    .timeline::-webkit-scrollbar { height: 8px; }
+    .timeline::-webkit-scrollbar-thumb { background: #d9b08c; border-radius: 4px; }
+    .timeline::-webkit-scrollbar-track { background: #fbf1e8; }
+
+    .unit {
+      flex: 0 0 auto;
+      width: calc(var(--cols) * var(--lw) + 22px);
+      border: 1px solid;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .unit-head {
+      padding: 9px 11px 10px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.55);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: background 0.15s;
+    }
+    .unit-head:hover { background: rgba(255,255,255,0.85); }
+    .unit-head:focus-visible { outline: 2px solid var(--uc); outline-offset: -2px; }
+    .unit-top { display: flex; align-items: center; gap: 0.4rem; }
+    .unit-name { font-weight: 700; font-size: 0.98rem; color: var(--uc); white-space: nowrap; }
+    .unit-badge {
+      font-size: 0.64rem;
+      color: #fff;
+      background: var(--uc);
+      border-radius: 999px;
+      padding: 0.03rem 0.4rem;
+    }
+    .unit-theme {
+      font-size: 0.68rem;
+      color: var(--tan);
+      line-height: 1.4;
+      margin-top: 0.22rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .unit-more {
+      margin-left: auto;
+      font-size: 0.64rem;
+      color: var(--uc);
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+    .unit-goals { display: flex; flex-wrap: wrap; gap: 0.22rem; margin-top: 0.35rem; }
+    .unit-goals span {
+      font-size: 0.64rem;
+      color: #8a5a2b;
+      background: rgba(255,255,255,0.75);
+      border-radius: 4px;
+      padding: 0.04rem 0.36rem;
+    }
+    .unit-track { position: relative; height: 320px; flex: 0 0 320px; }
+    .axis {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 50%;
+      height: 3px;
+      background: #e0b892;
+      border-radius: 2px;
+      opacity: 0.8;
+    }
+    .lesson-row { position: relative; display: flex; height: 100%; }
+
+    .lesson {
+      position: relative;
+      flex: 0 0 var(--lw);
+      width: var(--lw);
+      height: 100%;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+    .lesson .dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--uc);
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      transition: transform 0.15s;
+    }
+    .lesson:hover .dot { transform: translate(-50%, -50%) scale(1.25); }
+    .lesson .stick {
+      position: absolute;
+      left: 50%;
+      width: 1px;
+      background: rgba(201,160,122,0.55);
+      transform: translateX(-50%);
+    }
+    .lesson.up .stick { bottom: 50%; height: 34px; }
+    .lesson.down .stick { top: 50%; height: 34px; }
+    .lesson-card {
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.4rem 0.5rem 0.45rem;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s;
+    }
+    .lesson.up .lesson-card { bottom: calc(50% + 34px); }
+    .lesson.down .lesson-card { top: calc(50% + 34px); }
+    .lesson:hover .lesson-card {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 18px rgba(192,57,43,0.16);
+      border-color: #e9b9a5;
+    }
+    .lesson.active .lesson-card {
+      outline: 2px solid var(--uc);
+      outline-offset: 1px;
+      border-color: var(--uc);
+    }
+    .lesson.type-garden .lesson-card { border-style: dashed; background: #fbfdf9; }
+    .lesson.type-skim .lesson-card { border-style: dashed; }
+    .lesson.type-book .lesson-card { background: #fbf7ff; }
+    .l-top { display: flex; align-items: center; gap: 0.28rem; }
+    .l-no {
+      min-width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--uc);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      flex: 0 0 auto;
+    }
+    .l-type { font-size: 0.6rem; color: var(--tan); }
+    .l-badge {
+      margin-left: auto;
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: #fff;
+      background: #e74c3c;
+      border-radius: 4px;
+      padding: 0.03rem 0.28rem;
+      flex: 0 0 auto;
+    }
+    .l-badge.exam { background: #d4a017; }
+    .l-title {
+      display: block;
+      font-weight: 700;
+      color: var(--red);
+      font-size: 0.85rem;
+      line-height: 1.35;
+      margin-top: 0.18rem;
+    }
+    .l-meta {
+      font-size: 0.62rem;
+      color: var(--tan-soft);
+      line-height: 1.4;
+      margin-top: 0.16rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .detail {
+      margin-top: 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      padding: 1rem 1.1rem;
+      min-height: 240px;
+    }
+    .detail-head {
+      border-bottom: 1px dashed #ecd3c1;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.7rem;
+    }
+    .d-kicker { font-size: 0.74rem; color: var(--tan-soft); margin-bottom: 0.15rem; }
+    .d-title { font-size: 1.24rem; color: var(--red); line-height: 1.35; }
+    .d-tags { display: flex; flex-wrap: wrap; gap: 0.28rem; margin-top: 0.4rem; }
+    .tag {
+      font-size: 0.72rem;
+      border-radius: 6px;
+      padding: 0.08rem 0.45rem;
+      background: #fde8d8;
+      color: var(--red);
+      font-weight: 600;
+    }
+    .tag.g { background: #e8f6ef; color: #1e8449; }
+    .tag.b { background: #eef4f8; color: #5a6b7b; }
+    .tag.r { background: #e74c3c; color: #fff; }
+    .tag.y { background: #fdf6dd; color: #9a7a12; }
+
+    .d-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.7rem;
+    }
+    .dcard {
+      background: #fff;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 0.65rem 0.78rem 0.7rem;
+    }
+    .dcard.wide { grid-column: 1 / -1; }
+    .dcard.half { grid-column: span 2; }
+    .dcard h3 {
+      font-size: 0.88rem;
+      color: #a0522d;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+    .dcard h3 .em { font-size: 0.95rem; }
+    .mini-label { font-size: 0.7rem; color: var(--tan-soft); margin: 0.35rem 0 0.22rem; }
+    .mini-label:first-child { margin-top: 0; }
+    .chars { display: flex; flex-wrap: wrap; gap: 4px; }
+    .char {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      background: #fff7ef;
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: #5a4638;
+    }
+    .char.read { background: #f7f8fa; border-color: #dde3ea; color: #5a6b7b; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.28rem; }
+    .chip {
+      font-size: 0.76rem;
+      background: #fdf0e7;
+      color: #8a5a2b;
+      padding: 0.1rem 0.46rem;
+      border-radius: 999px;
+    }
+    blockquote {
+      margin: 0.3rem 0;
+      padding: 0.1rem 0 0.1rem 0.6rem;
+      border-left: 3px solid #e7b48f;
+      color: #4a3a30;
+      font-size: 0.86rem;
+      line-height: 1.75;
+    }
+    .dcard ul, .dcard ol {
+      padding-left: 1.05rem;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #4a4a4a;
+    }
+    .dcard li { margin-bottom: 0.16rem; }
+    .dcard li::marker { color: #c9a07a; }
+    .bei-box {
+      background: #fdf0ec;
+      border: 1px dashed #e9b9a5;
+      border-radius: 8px;
+      padding: 0.5rem 0.6rem;
+      font-size: 0.82rem;
+      color: #8a4b3a;
+      line-height: 1.65;
+    }
+    .bei-box b { color: var(--red); }
+    .poem-box {
+      background: #fff8f1;
+      border: 1px solid #f0ddcd;
+      border-radius: 8px;
+      padding: 0.55rem 0.6rem;
+      text-align: center;
+    }
+    .poem-box .pt { font-weight: 700; color: #8a4b3a; font-size: 0.9rem; }
+    .poem-box .pm { font-size: 0.72rem; color: var(--tan-soft); margin-top: 0.1rem; }
+    .poem-box .pl {
+      font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+      font-size: 1rem;
+      color: #5a4638;
+      line-height: 1.75;
+      margin-top: 0.3rem;
+    }
+    .link { color: #b5482f; text-decoration: none; border-bottom: 1px dashed #d9a58c; cursor: pointer; }
+    .link:hover { color: #e74c3c; }
+
+    .overview h2 { font-size: 1.1rem; color: #a0522d; margin: 0.2rem 0 0.55rem; }
+    .ov-intro { font-size: 0.84rem; color: #6b5a4e; line-height: 1.8; margin-bottom: 0.7rem; }
+    .ov-units {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+    .ov-unit {
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      background: #fff;
+      border: 1px solid var(--line-soft);
+      border-left: 5px solid var(--uc);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .ov-unit:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .ov-unit .n { font-weight: 700; color: var(--uc); font-size: 0.92rem; }
+    .ov-unit .th { font-size: 0.76rem; color: #8a6a55; margin-top: 0.18rem; line-height: 1.5; }
+    .ov-unit .go { font-size: 0.7rem; color: #a08070; margin-top: 0.3rem; line-height: 1.5; }
+    .ov-unit .cnt { font-size: 0.68rem; color: #b08a6e; margin-top: 0.35rem; }
+    .ov-unit .n, .ov-unit .th, .ov-unit .cnt { display: block; }
+    .node-list { list-style: none; padding-left: 0 !important; }
+    .node-list li { display: flex; align-items: baseline; gap: 0.4rem; }
+    .node-list .link { font-size: 0.82rem; }
+    .ov-block { margin-top: 1rem; }
+    .ov-block h2 { display: flex; align-items: center; gap: 0.4rem; }
+    .recite-list { border: 1px solid var(--line-soft); border-radius: 10px; overflow: hidden; background: #fff; }
+    .recite-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.82rem;
+      color: #4a4a4a;
+      border-top: 1px solid #f8ece2;
+    }
+    .recite-row:first-child { border-top: 0; }
+    .recite-row .u {
+      flex: 0 0 auto;
+      font-size: 0.68rem;
+      color: #fff;
+      border-radius: 4px;
+      padding: 0.03rem 0.38rem;
+      background: #b08a6e;
+    }
+    .recite-row .t { flex: 1 1 auto; }
+    .recite-row .k { flex: 0 0 auto; font-size: 0.68rem; color: #a08070; }
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.6rem;
+    }
+    .final-card { background: #fff; border: 1px solid var(--line-soft); border-radius: 10px; padding: 0.7rem 0.8rem; }
+    .final-card h3 { font-size: 0.9rem; color: #a0522d; margin-bottom: 0.4rem; }
+    .final-card ul { padding-left: 1.05rem; font-size: 0.8rem; line-height: 1.72; color: #4a4a4a; }
+    .final-card li { margin-bottom: 0.15rem; }
+    .final-card li::marker { color: #c9a07a; }
+
+    .empty-tip { color: var(--tan-soft); font-size: 0.85rem; text-align: center; padding: 1rem 0; }
+    .foot-note {
+      margin-top: 0.9rem;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--tan-soft);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      :root { --lw: 164px; }
+      body { padding: 0.45rem; }
+      .shell { padding: 0.75rem 0.7rem 0.9rem; }
+      h1 { font-size: 1.16rem; }
+      .sub-line { font-size: 0.76rem; }
+      .detail { padding: 0.8rem 0.75rem; }
+      .d-title { font-size: 1.08rem; }
+      .d-grid { grid-template-columns: 1fr; }
+      .dcard.half { grid-column: auto; }
+      .unit-track { height: 300px; flex: 0 0 300px; }
+      .l-title { font-size: 0.8rem; }
+      .unit-theme { display: none; }
+      .unit-more { display: none; }
+      .map-tools .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="chinese.html">← 返回语文</a>
+  <div class="shell">
+    <header class="head-row">
+      <div>
+        <h1>📚 语文 · 三年级上册学习地图</h1>
+        <p class="sub-line">8 个单元 · 27 篇课文 · 7 个语文园地 —— 重点字词句段、背诵、易错与考点，一条线串起来</p>
+      </div>
+      <div class="head-meta">
+        <span class="pill">单元 <b>8</b></span>
+        <span class="pill">课文 <b>27</b></span>
+        <span class="pill">会写字 <b>250</b></span>
+        <span class="pill">背诵 <b>16</b> 项</span>
+      </div>
+    </header>
+
+    <nav class="unit-nav" id="unitNav" aria-label="单元导航"></nav>
+
+    <div class="legend-row">
+      <span><i class="sw" style="background:#fff;border:1px solid #f0d4c0"></i>精读课文</span>
+      <span><i class="sw dashed"></i>略读课文</span>
+      <span><i class="sw" style="background:#fbfdf9;border:1px dashed #c9a07a"></i>语文园地</span>
+      <span><i class="sw" style="background:#fbf7ff;border:1px solid #e3d3f0"></i>整本书 / 例文</span>
+      <span><i class="sw" style="background:#e74c3c"></i>背诵任务</span>
+      <div class="map-tools">
+        <span class="hint">拖动时间线浏览 · 点击卡片查看重点</span>
+        <button type="button" id="scrollLeft" title="向左">‹</button>
+        <button type="button" id="scrollRight" title="向右">›</button>
+      </div>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline" id="timeline" aria-label="学习时间线，可左右拖动"></div>
+    </div>
+
+    <section class="detail" id="detail" aria-live="polite"></section>
+
+    <p class="foot-note">依据人民教育出版社《义务教育教科书 · 语文 三年级上册》（2022 年印刷）整理，供日常复习和期末复习参考。</p>
+  </div>
+
+  <script>
+    (function () {
+      /* ============================== 数据 ============================== */
+      var DATA = { units: [
+        {
+          id: 1, name: '第一单元', short: '一', color: '#d9534f',
+          theme: '美丽的校园，成长的摇篮，梦想启航的地方。',
+          goals: ['关注有新鲜感的词句', '体会习作的乐趣'],
+          writing: { title: '习作：猜猜他是谁', points: ['选一位同学来写，文中不出现他的名字', '抓住外貌、性格、爱好等一两点特点', '开头空两格，写好后读给同学猜一猜'] },
+          speaking: { title: '口语交际：我的暑假生活', points: ['选择别人可能感兴趣的内容讲', '借助图片或实物帮助别人理解', '把经历讲清楚'] },
+          nodes: [
+            {
+              id: 'u1l1', kind: 'lesson', no: '1', title: '大青树下的小学', type: '精读', src: '吴然',
+              meta: '吴然 · 校园生活', tags: ['新鲜感词句', '排比'],
+              write: '晨 绒 球 汉 艳 服 装 扮 静 停 孔 雀 粗',
+              read: '坝 汉 艳 扮 扬 读 摔 跤 凤 洁',
+              words: ['早晨', '穿戴', '鲜艳', '服装', '打扮', '敬爱', '国旗', '敬礼', '安静', '树枝', '好奇', '孔雀', '招引', '粗壮', '枝干', '影子'],
+              sentences: [
+                '早晨，从山坡上，从坪坝里，从一条条开着绒球花和太阳花的小路上，走来了许多小学生。',
+                '这时候，窗外十分安静，树枝不摇了，鸟儿不叫了，蝴蝶停在花朵上，好像都在听同学们读课文。',
+                '古老的铜钟，挂在大青树粗壮的枝干上。凤尾竹的影子，在洁白的墙上摇晃……'
+              ],
+              duan: [
+                '上学路上：各族小学生从山坡、坪坝、小路走来，穿戴不同，来到学校都成了好朋友。',
+                '上课时：窗外十分安静，树枝、鸟儿、蝴蝶好像都在听同学们读书，小猴子也来听课。',
+                '下课后：跳孔雀舞、摔跤、做游戏，松鼠也赶来看热闹。',
+                '结尾：点明这是一所可爱的边疆小学，铜钟和凤尾竹的影子让人回味。'
+              ],
+              bei: '',
+              cuo: ['“绒”右边是“戎”，不要多写一撇写成“戒”。', '“凤”是半包围结构，里面是“又”，别写成“风”。', '“坪坝”读 píng bà；“傣族”读 dǎi zú。', '“打扮”的“扮”是提手旁，不要写成“纷”。'],
+              kao: ['找出有新鲜感的词句，并说出自己的感受。', '说说这所学校“特别”在哪里（多民族、边疆、动物也来听课）。', '按“上学路上—上课—下课”的顺序复述课文。', '仿写排比句：从……从……从……', '易考书写：晨、装、静、粗。']
+            },
+            {
+              id: 'u1l2', kind: 'lesson', no: '2', title: '花的学校', type: '精读', src: '泰戈尔',
+              meta: '泰戈尔 · 想象', tags: ['拟人', '想象'],
+              write: '落 荒 笛 舞 狂 罚 假 互 所 够 猜 扬 臂',
+              read: '荒 笛 罚 假 裳',
+              words: ['阵雨', '荒野', '跳舞', '狂欢', '功课', '放假', '互相', '狂风', '急急忙忙', '自然', '能够', '双臂'],
+              sentences: [
+                '当雷云在天上轰响，六月的阵雨落下的时候，湿润的东风走过荒野，在竹林中吹着风笛。',
+                '于是，一群一群的花从无人知道的地方突然跑出来，在绿草上跳舞，狂欢。',
+                '雨一来，他们便放假了。'
+              ],
+              duan: [
+                '花孩子在地下的学校里上学、做功课，只有下雨才放假。',
+                '雨来时，花孩子们穿着紫的、黄的、白的衣裳冲出来，在绿草上跳舞、狂欢。',
+                '想象花孩子的家在天上，他们也有自己的妈妈。'
+              ],
+              bei: '',
+              cuo: ['“舞”中间是四竖，不要少写。', '“假”是多音字：放假 jià、假装 jiǎ。', '“裳”在“衣裳”中读轻声 shang。', '“荒野”的“荒”是草字头，下部不要写成“慌”的右边。'],
+              kao: ['体会拟人句的表达效果，说出好在哪里。', '“雨一来，他们便放假了”，照样子写“清风一吹，他们……”。', '了解泰戈尔及散文诗集《新月集》。', '找出文中想象奇特的句子。']
+            },
+            {
+              id: 'u1l3', kind: 'lesson', no: '3', title: '不懂就要问', type: '略读', src: '选自《新学制小学教科书》',
+              meta: '孙中山 · 勤学好问', tags: ['默读', '概括'],
+              write: '', read: '背 诵 例 圈 段 糊 涂 呆 戒 厉 挨 楚',
+              words: ['背诵', '照例', '圈出', '段落', '糊里糊涂', '吓呆', '戒尺', '厉声', '挨打', '清楚'],
+              sentences: [
+                '学问学问，不懂就要问。为了弄清楚道理，就是挨打也值得。',
+                '这一问，把正在摇头晃脑高声念书的同学们吓呆了，课堂里霎时变得鸦雀无声。'
+              ],
+              duan: [
+                '孙中山在私塾读书，先生只让背诵，从不讲解意思。',
+                '孙中山壮着胆子提问，同学们吓呆了，先生却耐心地讲了起来。',
+                '孙中山认为“不懂就要问”，为了弄清楚道理，挨打也值得。'
+              ],
+              bei: '',
+              cuo: ['“诵”右部是“甬”，不要写成“勇”。', '“糊里糊涂”不能写成“湖里湖涂”。', '“挨打”读 ái，“霎时”读 shà。', '“戒尺”的“戒”与“绒”的右边“戎”要区分。'],
+              kao: ['概括课文讲了一件什么事（时间、人物、事件）。', '孙中山是个怎样的人：勤学好问、敢于质疑。', '理解“学问学问，不懂就要问”的意思。', '略读课文要借助阅读提示自主阅读。']
+            },
+            {
+              id: 'u1g', kind: 'garden', no: '园', title: '语文园地一', type: '园地',
+              meta: '日积月累《所见》', tags: ['成语积累', '《所见》'],
+              daily: { title: '所见', meta: '[清] 袁枚', lines: ['牧童骑黄牛，', '歌声振林樾。', '意欲捕鸣蝉，', '忽然闭口立。'] },
+              parts: [
+                { h: '交流平台', list: ['读到有新鲜感的词句，多读几遍，再抄写下来。', '“新鲜感”指以前没见过、觉得有趣、生动的词句。'] },
+                { h: '词句段运用', list: ['成语：摇头晃脑、披头散发、张牙舞爪、提心吊胆、面红耳赤、手忙脚乱、眼疾手快、口干舌燥。', '这些成语都含身体部位或动作，可归为一类积累。', '朗读句子要注意重音和语气，表达句子的意思。'] },
+                { h: '实践活动', list: ['给兴趣小组取名字：体现活动特点、用上有新意的词语，如“篮球侠”“黑白棋社”。'] }
+              ],
+              kao: ['身体部位类成语的积累与运用。', '有感情地朗读句子，读好重音和语气。', '背诵并默写《所见》。', '给小组、社团取一个贴切又响亮的名字。']
+            }
+          ]
+        },
+        {
+          id: 2, name: '第二单元', short: '二', color: '#d9822b',
+          theme: '金秋的阳光，洒在树叶上，洒在花瓣上，也洒在我们的心上。',
+          goals: ['运用多种方法理解难懂的词语', '学习写日记'],
+          writing: { title: '习作：写日记', points: ['日记格式：日期、星期、天气', '写当天真实发生的事和自己的感受', '句子通顺，坚持写下去'] },
+          speaking: null,
+          nodes: [
+            {
+              id: 'u2l4', kind: 'lesson', no: '4', title: '古诗三首', type: '精读', src: '杜牧 · 苏轼 · 叶绍翁',
+              meta: '默写《山行》', tags: ['背诵课文', '默写《山行》'],
+              write: '寒 径 斜 霜 赠 盖 菊 残 君 橙 送 挑',
+              read: '径 斜 赠 残 犹 傲 君 橙 橘 挑',
+              words: ['寒山', '石径', '斜', '霜叶', '赠送', '擎雨盖', '菊残', '傲霜', '橙黄橘绿', '萧萧', '梧叶', '促织', '篱落'],
+              sentences: [
+                '停车坐爱枫林晚，霜叶红于二月花。（《山行》）',
+                '一年好景君须记，最是橙黄橘绿时。（《赠刘景文》）',
+                '知有儿童挑促织，夜深篱落一灯明。（《夜书所见》）'
+              ],
+              duan: [
+                '《山行》：寒山、石径、白云、人家、枫林，写深秋山行所见之景。',
+                '《赠刘景文》：荷尽菊残的深秋，劝友人珍惜“橙黄橘绿”的好时节。',
+                '《夜书所见》：秋风梧叶引发客愁，儿童挑促织的一灯带来暖意。'
+              ],
+              bei: '背诵三首古诗，默写《山行》。',
+              cuo: ['“斜”读 xié；“挑促织”的“挑”读 tiǎo。', '“寒”下部是两点，不要写成“冫”。', '“霜”是雨字头；“菊”是草字头。', '“坐”在诗中意为“因为”；“擎”意为“举，向上托”。'],
+              kao: ['默写《山行》（高频考点）。', '三首诗都写秋天，从哪些景物看出来。', '借助注释，用自己的话说说诗句的意思。', '诗人朝代：杜牧（唐）、苏轼（宋）、叶绍翁（宋）。']
+            },
+            {
+              id: 'u2l5', kind: 'lesson', no: '5', title: '铺满金色巴掌的水泥道', type: '精读', src: '张秋生',
+              meta: '张秋生 · 秋日水泥道', tags: ['理解词语', '比喻'],
+              write: '铺 泥 晶 院 墙 印 排 列 规 则 乱 棕 迟',
+              read: '洼 印 凌 增 棕 靴',
+              words: ['水泥', '放晴', '明朗', '亮晶晶', '金黄', '雨珠', '院墙', '落叶', '闪闪发光', '尽头', '平展', '排列', '规则', '歌唱', '迟到'],
+              sentences: [
+                '水泥道像铺上了一块彩色的地毯。这是一块印着落叶图案的、闪闪发光的地毯，从脚下一直铺到很远很远的地方，一直到路的尽头……',
+                '每一片法国梧桐树的落叶，都像一个金色的小巴掌，熨帖地、平展地粘在水泥道上。',
+                '你瞧，这多像两只棕红色的小鸟，在秋天金黄的叶丛间，愉快地蹦跳着，歌唱着……'
+              ],
+              duan: [
+                '雨后放晴，天空明朗，地面潮湿，水洼映着一角蓝天。',
+                '水泥道上铺满金黄的梧桐落叶，像彩色的地毯、金色的小巴掌。',
+                '“我”穿着棕红色雨靴小心地走、仔细地数，觉得门前的水泥道真美。'
+              ],
+              bei: '',
+              cuo: ['“铺”读 pū，不读 pù。', '“印”是左右结构；“规”右边是“见”。', '“棕”是木字旁，与“宗”区分。', '“熨帖”读 yù tiē；“凌乱”的“凌”是两点水。'],
+              kao: ['理解“明朗、规则、凌乱”等词语的方法：联系上下文、找近义词、想象画面。', '比喻句：水泥道—地毯、落叶—小巴掌、雨靴—小鸟。', '抄写喜欢的句子；小练笔写上学或放学路上的景色。', '“一夜秋风，一夜秋雨”反复出现的作用。']
+            },
+            {
+              id: 'u2l6', kind: 'lesson', no: '6', title: '秋天的雨', type: '精读', src: '陶金鸿',
+              meta: '陶金鸿 · 秋天的雨', tags: ['背诵第2段', '总分结构'],
+              write: '盒 颜 料 票 争 仙 闻 勾 紧 洞 油 曲 丰',
+              read: '钥 匙 缤 枚 频 勾 喇 叭 厚 曲 丰',
+              words: ['清凉', '留意', '颜料', '枫叶', '邮票', '果树', '菊花', '仙子', '气味', '香甜', '香味', '加紧', '过冬', '丰收'],
+              sentences: [
+                '秋天的雨，是一把钥匙。',
+                '秋天的雨，有一盒五彩缤纷的颜料。',
+                '它把黄色给了银杏树，黄黄的叶子像一把把小扇子，扇哪扇哪，扇走了夏天的炎热。',
+                '秋天的雨，带给大地的是一曲丰收的歌，带给小朋友的是一首欢乐的歌。'
+              ],
+              duan: [
+                '总起：秋天的雨是一把钥匙，轻轻地把秋天的大门打开。',
+                '颜色：黄、红、金黄、橙红、紫红、淡黄、雪白，五彩缤纷。',
+                '气味：梨、菠萝、苹果、橘子，香甜的气味勾住小朋友的脚。',
+                '声音与准备过冬：小松鼠、小青蛙、松柏、杨树和柳树。',
+                '总结：带给大地丰收的歌，带给小朋友欢乐的歌。'
+              ],
+              bei: '背诵第 2 自然段。',
+              cuo: ['“颜料”的“料”是米字旁；“票”上部是“覀”。', '“曲”是多音字：歌曲 qǔ、弯曲 qū。', '“扇”是多音字：扇子 shàn、扇哪扇哪 shān。', '“五彩缤纷”的“缤”是绞丝旁。'],
+              kao: ['背诵、默写第 2 自然段（高频）。', '课文从颜色、气味、声音三方面写秋天。', '比喻、拟人句的赏析与仿写：“它把……给了……”。', '开头“秋天的雨，是一把钥匙”的作用。']
+            },
+            {
+              id: 'u2l7', kind: 'lesson', no: '7', title: '听听，秋的声音', type: '略读', src: '毕国瑛',
+              meta: '毕国瑛 · 秋声', tags: ['诗歌', '想象'],
+              write: '', read: '抖 蟋 蟀 振 韵 掠 吟 辽 阔',
+              words: ['手臂', '道别', '歌韵', '叮咛', '掠过', '丰收', '歌吟', '辽阔', '音乐厅'],
+              sentences: [
+                '大树抖抖手臂，“唰唰”，是黄叶道别的话音。',
+                '一排排大雁追上白云，撒下一阵暖暖的叮咛；一阵阵秋风掠过田野，送来一片丰收的歌吟。',
+                '秋的声音，在每一片叶子里，在每一朵小花上，在每一滴汗水里，在每一颗饱满的谷粒里。'
+              ],
+              duan: [
+                '第 1—3 节：黄叶、蟋蟀、大雁、秋风的声音。',
+                '第 4—5 节：走进秋这座“辽阔透明的音乐厅”。',
+                '第 6 节：秋的声音藏在叶子、小花、汗水、谷粒里。',
+                '结尾：秋声来去匆匆，邀请我们去听。'
+              ],
+              bei: '',
+              cuo: ['“蟋蟀”读 xī shuài；“掠”读 lüè。', '“韵”是音韵的韵；“吟”是口字旁。', '“辽阔”不要写成“辽扩”。'],
+              kao: ['有感情地朗读，想象诗歌描写的画面。', '仿写小节：听听，秋的声音……', '说出诗中写了哪些秋的声音。']
+            },
+            {
+              id: 'u2g', kind: 'garden', no: '园', title: '语文园地二', type: '园地',
+              meta: '查字典 · 秋天词语', tags: ['查字典', '四季词语'],
+              daily: { title: '描写秋天的词语', meta: '日积月累', lines: ['秋高气爽　天高云淡　秋风习习', '一叶知秋　金桂飘香　层林尽染', '五谷丰登　果实累累　春华秋实'] },
+              parts: [
+                { h: '交流平台', list: ['遇到不理解的词语，可以查字典。', '音序查字法、部首查字法，根据情况选择。'] },
+                { h: '词句段运用', list: ['形容四季的词语：春—暖和、春光明媚；夏—炎热、烈日炎炎；秋—凉爽、秋高气爽；冬—寒冷、冰天雪地。', '理解“憧憬”“忐忑不安”：可找近义词、联系上下文、联系生活。'] },
+                { h: '书写提示', list: ['横画写平稳，竖画写端正；横平竖直，字就平稳端正。', '使用钢笔，注意执笔姿势，把字写得规范、端正、整洁。'] }
+              ],
+              kao: ['查字典的方法与步骤。', '用多种方法理解词语。', '四季词语的积累与运用。', '钢笔书写：横平竖直。']
+            }
+          ]
+        },
+        {
+          id: 3, name: '第三单元', short: '三', color: '#8e5bb5',
+          theme: '乘着想象的翅膀，游历奇妙的童话王国，看花儿跳舞，听星星歌唱。',
+          goals: ['感受童话丰富的想象', '试着自己编童话、写童话'],
+          writing: { title: '习作：我来编童话', points: ['想清角色、时间、地点和事情', '发挥想象，把故事写完整', '给故事加一个题目，题目居中'] },
+          speaking: null,
+          nodes: [
+            {
+              id: 'u3l8', kind: 'lesson', no: '8', title: '卖火柴的小女孩', type: '精读', src: '安徒生',
+              meta: '安徒生 · 童话', tags: ['五次幻想', '对比'],
+              write: '柴 旧 裙 怜 饿 蜡 烛 伸 忽 板 富 颗 奶',
+              read: '捡 旧 饿 卷 挣 几 燃 焰 蜡 烛 富 晃 划 喷 强',
+              words: ['火柴', '围裙', '可怜', '哪怕', '暖和', '蜡烛', '亮光', '忽然', '地板', '烛光', '温和', '赶紧', '痛苦', '清晨'],
+              sentences: [
+                '天冷极了，下着雪，又快黑了。这是一年的最后一夜。',
+                '她死了，在旧年的最后一夜冻死了。新年的太阳升起来了，照在她小小的尸体上。',
+                '谁也不知道她曾经看到过多么美丽的东西，她曾经多么幸福，跟着她奶奶一起向新年的幸福中走去。'
+              ],
+              duan: [
+                '大年夜，小女孩赤着脚在街上卖火柴，又冷又饿，不敢回家。',
+                '五次擦燃火柴，依次看到火炉、烤鹅、圣诞树、奶奶，最后奶奶把她抱在怀里飞走。',
+                '第二天清晨，小女孩冻死在墙角，嘴上却带着微笑。'
+              ],
+              bei: '',
+              cuo: ['“怜”是竖心旁加“令”；“裙”是衣字旁加“君”。', '“蜡烛”的“蜡”是虫字旁，“烛”是火字旁。', '“划”是多音字：划火柴 huá、计划 huà。', '“喷”是多音字：喷香 pèn、喷水 pēn。'],
+              kao: ['五次擦火柴看到的幻象及对应的愿望（高频）。', '现实与幻想的对比，体会小女孩命运的悲惨。', '安徒生及《安徒生童话》。', '找出描写小女孩“可怜”的句子，体会作者的同情。']
+            },
+            {
+              id: 'u3l9', kind: 'lesson', no: '9', title: '那一定会很好', type: '略读', src: '流火',
+              meta: '流火 · 一粒种子', tags: ['变化历程', '乐观'],
+              write: '', read: '缩 努 茎 锯 斧 推 吱 拆',
+              words: ['包裹', '缩成一团', '努力', '茎', '锯子', '斧子', '手推车', '吱吱嘎嘎', '拆'],
+              sentences: [
+                '种子被泥土紧紧地包裹着，它不得不把身体缩成一团。',
+                '它觉得自己又变成了一棵树。'
+              ],
+              duan: [
+                '种子 → 大树 → 手推车 → 椅子 → 木地板。',
+                '每一次变化都伴随“那一定会很好”的愿望。',
+                '结尾木地板躺在阳台上晒太阳，觉得自己又变成了一棵树。'
+              ],
+              bei: '',
+              cuo: ['“茎”读 jīng，不读 jìng。', '“拆”读 chāi，与“折”区分。', '“吱”是多音字：吱吱嘎嘎 zhī。'],
+              kao: ['说清种子经历的变化历程。', '体会乐观、奉献的人生态度。', '找出反复出现的句子，体会文章结构。']
+            },
+            {
+              id: 'u3l10', kind: 'lesson', no: '10', title: '在牛肚子里旅行', type: '精读', src: '张之路',
+              meta: '张之路 · 科学童话', tags: ['路线图', '友谊'],
+              write: '旅 咱 偷 救 命 拼 扫 胃 管 乎 咬 流 泪',
+              read: '咱 偷 答 应 骨 齿 嚼 吞 胃 悲 咽 泪 眯',
+              words: ['旅行', '要好', '咱们', '草堆', '作声', '偷偷', '答应', '做梦', '来得及', '救命', '拼命', '大吃一惊', '消化', '当然', '几乎', '知觉', '光亮', '眼泪'],
+              sentences: [
+                '我听说牛肚子里一共有四个胃，前三个胃是贮藏食物的，只有第四个胃才是管消化的！',
+                '红头在牛肚子里随着草一起移动，从第一个胃到了第二个胃，又从第二个胃回到了牛嘴里。',
+                '不要哭，就当你在牛肚子里作了一次旅行吧！'
+              ],
+              duan: [
+                '青头和红头玩捉迷藏，红头被大黄牛卷进嘴里。',
+                '青头鼓励红头，讲牛有四个胃、会把草送回嘴里细嚼慢咽的知识。',
+                '红头随草从第一个胃到第二个胃，回到牛嘴；青头蹭牛鼻子，牛打喷嚏把红头喷了出来。'
+              ],
+              bei: '',
+              cuo: ['“咱”读 zán；“答应”的“应”读轻声。', '“细嚼慢咽”的“嚼”读 jiáo。', '“蹭”是足字旁；“嚏”读 tì。', '“骨碌”读 gū lu。'],
+              kao: ['画出红头在牛肚子里的旅行路线（高频）。', '牛的反刍知识：四个胃、草回到嘴里再嚼。', '从哪些地方看出青头和红头是“非常要好的朋友”（至少三处）。', '分角色朗读，读出心情变化。']
+            },
+            {
+              id: 'u3l11', kind: 'lesson', no: '11', title: '一块奶酪', type: '略读', src: '辛勤',
+              meta: '辛勤 · 蚂蚁队长', tags: ['心理描写', '以身作则'],
+              write: '', read: '酪 宣 处 诱 舔 毅 犯 禁 稍 豫 跺 聚',
+              words: ['奶酪', '宣布', '处罚', '诱人', '淌口水', '舔', '毅力', '禁令', '稍息', '犹豫', '跺脚', '聚到'],
+              sentences: [
+                '今天搬运粮食，只许出力，不许偷嘴。谁偷嘴就要处罚谁。',
+                '大家又干起活来了，劲头比刚才更足，奶酪一会儿就被搬进洞里去了。'
+              ],
+              duan: [
+                '蚂蚁队长宣布纪律：谁偷嘴就处罚谁。',
+                '搬运大奶酪时掉下一块渣，队长内心七上八下地挣扎。',
+                '队长支开大家，却没有偷吃，把奶酪渣给了最小的蚂蚁。',
+                '大家劲头更足，奶酪很快搬进洞里。'
+              ],
+              bei: '',
+              cuo: ['“酪”读 lào；“舔”是舌字旁。', '“禁”是多音字：禁令 jìn、禁不住 jīn。', '“稍息”的“稍”读 shāo。', '“跺脚”的“跺”是足字旁。'],
+              kao: ['围绕一块奶酪讲了一件什么事。', '蚂蚁队长是个怎样的人：严于律己、以身作则。', '体会心理描写的作用。']
+            },
+            {
+              id: 'u3g', kind: 'garden', no: '园', title: '语文园地三', type: '园地',
+              meta: '童话 · 修改符号', tags: ['谚语', '修改符号'],
+              daily: { title: '日积月累 · 三句谚语', meta: '关于“理”', lines: ['灯不拨不亮，理不辩不明。', '有理走遍天下，无理寸步难行。', '一时强弱在于力，万古胜负在于理。'] },
+              parts: [
+                { h: '交流平台', list: ['童话里的植物、动物不但会说话，还有喜怒哀乐。', '蟋蟀能在牛肚子里旅行，一粒种子也有自己的梦想——想象丰富。', '读童话能交到奇特的朋友，还能获得启示。'] },
+                { h: '识字加油站', list: ['形声字：伸—申（申请）、界—介（介绍）、棕—宗（祖宗）、忆—乙（乙方）、招—召（召开）、教—孝（孝顺）。'] },
+                { h: '词句段运用', list: ['口字旁的字：咬、叼、嚼、咽、啃、吞、含；叫、喊、嚷、吼、吵、啼、唤。', '拟声词：啪、哗、吱、嗡、嘟、呜、嘀。', '修改符号：改正、增补、删除。'] }
+              ],
+              kao: ['用修改符号修改病句（高频）。', '形声字的构字规律。', '口字旁的字与拟声词。', '背诵三句谚语并理解意思。']
+            },
+            {
+              id: 'u3b', kind: 'book', no: '读', title: '快乐读书吧 · 在那奇妙的王国里', type: '整本书',
+              meta: '安徒生童话 · 格林童话', tags: ['整本书阅读', '童话'],
+              parts: [
+                { h: '读什么', list: ['《安徒生童话》：卖火柴的小女孩、拇指姑娘、坚定的锡兵、丑小鸭……', '《稻草人》：叶圣陶笔下夜间的田野和人们的辛苦与悲伤。', '《格林童话》：灰姑娘、小裁缝等妙趣横生的故事。'] },
+                { h: '怎么读', list: ['阅读时发挥想象，才能真正领略童话的魅力。', '把自己想象成童话中的主人公，和人物一起欢笑、一起悲伤。', '边读边预测，和同学交流印象最深的情节。'] }
+              ],
+              kao: ['整本书阅读的积累与交流。', '童话人物的品质与故事给人的启示。', '推荐一本童话并说明理由。']
+            }
+          ]
+        },
+        {
+          id: 4, name: '第四单元', short: '四', color: '#3f7fb5',
+          theme: '猜测与推想，使我们的阅读之旅充满了乐趣。',
+          goals: ['一边读一边预测，顺着故事情节去猜想', '学习预测的一些基本方法', '尝试续编故事'],
+          writing: { title: '习作：续写故事', points: ['看图了解故事的开头', '根据生活经验预测接下来发生的事', '用修改符号改正明显错误'] },
+          speaking: { title: '口语交际：名字里的故事', points: ['了解名字的含义或来历', '把了解到的信息讲清楚', '听别人讲话时礼貌回应，有疑问及时提出'] },
+          nodes: [
+            {
+              id: 'u4l12', kind: 'lesson', no: '12', title: '总也倒不了的老屋', type: '精读', src: '慈琪',
+              meta: '慈琪 · 预测', tags: ['预测方法', '反复结构'],
+              write: '准 备 等 暴 睡 壁 砍 蜘 蛛 漂 撞 饱 晒',
+              read: '暴 喵 孵 叽 偶 尔',
+              words: ['变成', '门板', '准备', '暴风雨', '安心', '睡觉', '主人', '墙壁', '母鸡', '注意', '根本', '蜘蛛', '漂亮', '因此'],
+              sentences: [
+                '老屋已经活了一百多岁了。它的窗户变成了黑窟窿，门板也破了洞。',
+                '“好了，我到了倒下的时候了！”',
+                '小蜘蛛的故事一直没讲完，因此，老屋到现在还站在那儿，边晒太阳，边听小蜘蛛讲故事。'
+              ],
+              duan: [
+                '老屋准备倒下，小猫请求再站一个晚上。',
+                '老母鸡请求再站二十几天孵蛋。',
+                '小蜘蛛请求再站一会儿织网，讲起故事，老屋一直站着。'
+              ],
+              bei: '',
+              cuo: ['“暴”是日字头，下部不要写错。', '“壁”是土字底，与“璧”区分。', '“晒”是日字旁加“西”。', '“窟窿”读 kū long。'],
+              kao: ['预测的方法：题目、插图、文中线索都可以帮助我们预测（高频）。', '老屋三次帮助小动物，反复结构。', '老屋的形象：善良、乐于助人、有求必应。', '续编故事：还会有谁来请求老屋？']
+            },
+            {
+              id: 'u4l13', kind: 'lesson', no: '13', title: '胡萝卜先生的长胡子', type: '略读', src: '王一梅',
+              meta: '王一梅 · 预测', tags: ['预测', '续编'],
+              write: '', read: '萝 卜 愁 沾 继 晾',
+              words: ['胡萝卜', '发愁', '浓密', '果酱', '营养品', '沾', '继续', '晾尿布'],
+              sentences: [
+                '只要看看胡萝卜先生走了多长的路，就可以知道他的这根胡子已经长了多长了。'
+              ],
+              duan: [
+                '胡萝卜先生漏刮了一根胡子，果酱的营养让胡子不断变长。',
+                '小男孩剪下一段长胡子放风筝。',
+                '鸟太太正找绳子晾尿布，故事还没有结束。'
+              ],
+              bei: '',
+              cuo: ['“萝卜”读 luó bo，“卜”读轻声。', '“沾”是三点水；“晾”是日字旁加“京”。', '“继续”的“继”是绞丝旁。'],
+              kao: ['一边读一边预测，说明预测的依据。', '长胡子还有哪些用处，续编故事。', '依据生活常识进行预测。']
+            },
+            {
+              id: 'u4l14', kind: 'lesson', no: '14', title: '小狗学叫', type: '略读', src: '罗大里',
+              meta: '罗大里 · 三种结局', tags: ['预测结局', '成长'],
+              write: '', read: '吗 讨 厌 怒 批 访 担 压 差 默 模 中弹 疯 汪 搞',
+              words: ['讨厌', '批评', '访问', '担心', '压根', '差不多', '默默', '模仿', '中弹', '发疯', '汪汪', '搞不清'],
+              sentences: [
+                '从前，有一条不会叫的狗。'
+              ],
+              duan: [
+                '小狗因为不会叫被批评，跟小公鸡学喔喔叫。',
+                '狐狸误会它设圈套，小狗委屈地走开。',
+                '跟杜鹃学咕咕叫，被猎人当成鸟开枪。',
+                '三种结局：遇到小母牛、遇到农民、听见汪汪的狗叫。'
+              ],
+              bei: '',
+              cuo: ['“讨厌”的“厌”里面是“犬”。', '“压”是多音字：压力 yā、压根 yà。', '“中弹”读 zhòng dàn。', '“模仿”读 mó fǎng；“滑稽”读 huá jī。'],
+              kao: ['预测故事的几种结局并说出理由。', '小狗的形象与成长主题。', '分角色朗读，体会不同动物的语气。']
+            },
+            {
+              id: 'u4g', kind: 'garden', no: '园', title: '语文园地四', type: '园地',
+              meta: '引号 · 多音字', tags: ['谚语', '引号'],
+              daily: { title: '日积月累 · 团结谚语', meta: '关于合作', lines: ['人心齐，泰山移。', '二人同心，其利断金。', '三个臭皮匠，顶个诸葛亮。', '一个篱笆三个桩，一个好汉三个帮。'] },
+              parts: [
+                { h: '交流平台', list: ['一边读一边预测，可以帮助我们更好地理解文章的意思。', '预测不是乱猜，要有依据：题目、插图、内容线索、生活经验。', '发现预测与原文不同时，要及时修正想法。'] },
+                { h: '识字加油站', list: ['查字典认字：车轴、基础、阁楼、佳节、盲人、唐朝。'] },
+                { h: '词句段运用', list: ['多音字：假期/假扮、几乎/几百/茶几、中枪/中间、处罚/到处。', '成语：百发百中、百战百胜、四面八方、四通八达、七上八下、七嘴八舌。', '引号的用法：提示语在前、在后、在中间。'] }
+              ],
+              kao: ['多音字读音辨析（高频）。', '引号的三种用法。', '含数字的成语积累。', '背诵四句团结谚语。']
+            }
+          ]
+        },
+        {
+          id: 5, name: '第五单元', short: '五', color: '#2f9e8a',
+          theme: '生活中不缺少美，只是缺少发现美的眼睛。——[法国] 罗丹',
+          goals: ['体会作者是怎样留心观察周围事物的', '仔细观察，把观察所得写下来'],
+          writing: { title: '习作：我们眼中的缤纷世界', points: ['写观察时印象最深的一种事物或一处场景', '用眼看、耳听、手摸、鼻闻，有时还可以尝', '注意事物的变化'] },
+          speaking: null,
+          nodes: [
+            {
+              id: 'u5l15', kind: 'lesson', no: '15', title: '搭船的鸟', type: '精读', src: '郭风',
+              meta: '郭风 · 翠鸟', tags: ['细致观察', '动作描写'],
+              write: '搭 亲 父 啦 响 羽 翠 嘴 悄 吞 哦 捕',
+              read: '父 啦 鹦 鹉 悄',
+              words: ['母亲', '外祖父', '雨点', '船夫', '用力', '船头', '羽毛', '翠绿', '静悄悄', '翠鸟', '捕鱼'],
+              sentences: [
+                '它的羽毛是翠绿的，翅膀带着一些蓝色，比鹦鹉还漂亮。它还有一张红色的长嘴。',
+                '我正想着，它一下子冲进水里，不见了。可是，没一会儿，它飞起来了，红色的长嘴衔着一条小鱼。'
+              ],
+              duan: [
+                '“我”和母亲坐船去外祖父家，天下着雨，雨点打在船篷上。',
+                '雨停后，“我”看见一只彩色的小鸟站在船头，外形美丽。',
+                '小鸟冲进水里捕鱼，“我”才知道它是一只搭船的翠鸟。'
+              ],
+              bei: '',
+              cuo: ['“翠”是羽字头加“卒”；“嘴”是左中右结构。', '“悄”是多音字：静悄悄 qiāo、悄然 qiǎo。', '“捕”读 bǔ，不读 pǔ。', '“吞”上部是“天”，不要写成“夭”。'],
+              kao: ['作者对哪些事物作了细致观察，从哪里看出来。', '动词“冲、飞、衔、站、吞”的表达效果。', '外形描写的顺序：羽毛—翅膀—嘴。', '学习留心观察。']
+            },
+            {
+              id: 'u5l16', kind: 'lesson', no: '16', title: '金色的草地', type: '精读', src: '普里什文',
+              meta: '普里什文 · 蒲公英', tags: ['观察变化', '第3段填空'],
+              write: '蒲 英 盛 耍 喊 欠 钓 而 察 拢 掌 趣 喜',
+              read: '蒲 英 耍 欠 钓 拢',
+              words: ['窗前', '蒲公英', '盛开', '玩耍', '一本正经', '绒毛', '假装', '哈欠', '钓鱼', '观察', '合拢', '手掌', '有趣', '喜爱'],
+              sentences: [
+                '原来，蒲公英的花就像我们的手掌，可以张开、合上。',
+                '花朵张开时，花瓣是金色的，草地也是金色的；花朵合拢时，金色的花瓣被包住了，草地就变成绿色的了。',
+                '多么可爱的草地！多么有趣的蒲公英！'
+              ],
+              duan: [
+                '窗前有一大片蒲公英，盛开时草地变成金色。',
+                '“我”和弟弟在草地上玩耍，互相吹蒲公英的绒毛。',
+                '“我”发现草地早、中、晚颜色不同，仔细观察后明白：蒲公英的花可以张开、合拢。',
+                '结尾表达对草地和蒲公英的喜爱。'
+              ],
+              bei: '',
+              cuo: ['“耍”上部是“而”，与“要”区分。', '“钓”是金字旁加“勺”，与“钩”区分。', '“拢”是提手旁加“龙”。', '“哈欠”的“欠”读轻声 qian；“盛”是多音字：盛开 shèng、盛饭 chéng。'],
+              kao: ['第 3 自然段填空：早上草地——，因为蒲公英——；中午——；傍晚——。（高频）', '作者观察到了什么变化，为什么会有变化。', '比喻句：蒲公英的花像手掌。', '留心观察身边事物的变化。']
+            },
+            {
+              id: 'u5g', kind: 'garden', no: '练', title: '初试身手 · 习作例文', type: '例文',
+              meta: '观察方法 · 例文', tags: ['观察', '例文'],
+              parts: [
+                { h: '交流平台', list: ['翠鸟的美，在于色彩艳丽的羽毛和敏捷的身手。', '草地色彩变化，是因为蒲公英的花有时张开、有时合拢。', '留心周围的事物，我们就会有新的发现。'] },
+                { h: '初试身手', list: ['用几句话写一写观察到的内容，如蜗牛过马路、芒果的形状颜色味道。'] },
+                { h: '习作例文', list: ['《我家的小狗》：写“王子”学认字、数数、追火车，抓住动作和叫声，观察细致。', '《我爱故乡的杨梅》：从外形、颜色、味道三方面写杨梅，把变化写具体。'] }
+              ],
+              kao: ['观察的方法：看、听、摸、闻、尝；注意变化。', '仿照例文写观察片段。', '把观察到的内容写清楚、写具体。']
+            }
+          ]
+        },
+        {
+          id: 6, name: '第六单元', short: '六', color: '#c0567a',
+          theme: '祖国，我爱你。我爱你每一寸土地，我爱你壮美的山河。',
+          goals: ['借助关键语句理解一段话的意思', '习作的时候，试着围绕一个意思写'],
+          writing: { title: '习作：这儿真美', points: ['围绕一个意思写', '用关键句开头', '用上这学期积累的词语'] },
+          speaking: null,
+          nodes: [
+            {
+              id: 'u6l17', kind: 'lesson', no: '17', title: '古诗三首', type: '精读', src: '李白 · 苏轼 · 刘禹锡',
+              meta: '默写《望天门山》', tags: ['背诵课文', '默写《望天门山》'],
+              write: '断 楚 至 孤 帆 饮 初 镜 未 磨 遥 银 盘',
+              read: '亦 抹 宜 庭 未 磨 盘',
+              words: ['天门山', '楚江', '孤帆', '潋滟', '空蒙', '淡妆浓抹', '相宜', '洞庭', '青螺', '白银盘'],
+              sentences: [
+                '两岸青山相对出，孤帆一片日边来。（《望天门山》）',
+                '欲把西湖比西子，淡妆浓抹总相宜。（《饮湖上初晴后雨》）',
+                '湖光秋月两相和，潭面无风镜未磨。遥望洞庭山水翠，白银盘里一青螺。（《望洞庭》）'
+              ],
+              duan: [
+                '《望天门山》：天门山夹江对峙，碧水东流，孤帆从日边而来，气势开阔。',
+                '《饮湖上初晴后雨》：晴天水光潋滟，雨天山色空蒙，把西湖比作西施。',
+                '《望洞庭》：湖光与秋月相和，潭面如未磨的镜子，君山像白银盘里的青螺。'
+              ],
+              bei: '背诵三首古诗，默写《望天门山》。',
+              cuo: ['“初”是衣字旁加“刀”，不要写成“礻”。', '“镜”是金字旁加“竟”；“未”与“末”区分。', '“磨”是多音字：磨镜 mó、石磨 mò。', '“孤”是子字旁加“瓜”，不要写成“弧”。'],
+              kao: ['默写《望天门山》（高频）。', '用自己的话说说诗句的意思。', '比喻：西湖—西子、湖面—镜子、君山—青螺。', '三首诗分别写了哪里的景色。']
+            },
+            {
+              id: 'u6l18', kind: 'lesson', no: '18', title: '富饶的西沙群岛', type: '精读', src: '选自人教版课本',
+              meta: '西沙群岛 · 总分总', tags: ['关键句', '总分总'],
+              write: '优 淡 浅 错 岩 挺 刺 鼓 数 厚 宝 贵 业',
+              read: '饶 优 瑰 岩 参 武 栖 粪 辈 设',
+              words: ['位于', '部分', '风景', '优美', '物产', '丰富', '相互', '交错', '成群结队', '游动', '堆积', '宝贵', '肥料', '祖国', '事业', '发展'],
+              sentences: [
+                '那里风景优美，物产丰富，是个可爱的地方。',
+                '西沙群岛一带海水五光十色，瑰丽无比。',
+                '正像人们说的那样，西沙群岛的海里一半是水，一半是鱼。'
+              ],
+              duan: [
+                '总起：西沙群岛风景优美、物产丰富，是个可爱的地方。',
+                '海水：五光十色、瑰丽无比，因为海底高低不平。',
+                '海底：珊瑚、海参、大龙虾、各种各样的鱼。',
+                '海岛：鸟的天下，树林、鸟蛋、鸟粪。',
+                '总结：西沙群岛必将变得更加美丽、富饶。'
+              ],
+              bei: '',
+              cuo: ['“饶”是食字旁加“尧”；“瑰”是王字旁加“鬼”。', '“参”是多音字：海参 shēn、参加 cān。', '“栖”读 qī；“数”是多音字：数不清 shǔ、数学 shù。', '“辈”上部是“非”，下部是“车”。'],
+              kao: ['找出中心句：“那里风景优美，物产丰富，是个可爱的地方。”', '从哪些地方可以看出风景优美、物产丰富。', '夸张句“一半是水，一半是鱼”的作用。', '围绕一句话把一段话写具体。']
+            },
+            {
+              id: 'u6l19', kind: 'lesson', no: '19', title: '海滨小城', type: '精读', src: '林遐',
+              meta: '林遐 · 海滨小城', tags: ['关键句', '分述'],
+              write: '滨 灰 飘 渔 遍 躺 载 靠 亚 夏 除 踩 洁',
+              read: '滨 鸥 胳 臂 睬 载 凰 亚 榕 凳 逢 除',
+              words: ['海滨', '街道', '交界', '来来往往', '渔民', '遍地', '远处', '汽笛', '船队', '满载', '银光闪闪', '靠岸', '初夏', '散发', '除了', '整洁'],
+              sentences: [
+                '天是蓝的，海也是蓝的。',
+                '小城的公园更美。',
+                '一棵棵榕树就像一顶顶撑开的绿绒大伞，树叶密不透风，可以遮太阳，挡风雨。',
+                '这座海滨小城真是又美丽又整洁。'
+              ],
+              duan: [
+                '海滨：蓝天、碧海、机帆船、军舰、海鸥、云朵。',
+                '沙滩：贝壳遍地，捕鱼的船队归来，海滩喧闹起来。',
+                '小城庭院：桉树、椰子树、橄榄树、凤凰树，满街满院是香味。',
+                '公园：榕树像绿绒大伞，石凳上坐满人。',
+                '街道：细沙铺地，咯吱咯吱响，十分干净。'
+              ],
+              bei: '',
+              cuo: ['“滨”是三点水加“宾”；“洁”是三点水加“吉”。', '“载”是多音字：满载 zài、记载 zǎi。', '“睬”是目字旁，“踩”是足字旁，注意区分。', '“亚”不要写成“业”；“榕”是木字旁。'],
+              kao: ['找出每段的关键句（中心句），如“小城的公园更美”。', '课文写了海滨小城的哪些景象。', '比喻句：榕树—绿绒大伞。', '抄写写得好的句子。']
+            },
+            {
+              id: 'u6l20', kind: 'lesson', no: '20', title: '美丽的小兴安岭', type: '精读', src: '选自人教版课本',
+              meta: '小兴安岭 · 四季', tags: ['四季顺序', '用词准确'],
+              write: '脑 袋 严 实 挡 视 线 坛 显 材 软 刮 库',
+              read: '兴 融 侧 欣 浸 乳 梢 舍 显 材 膝 眠 库',
+              words: ['东北', '脑袋', '严严实实', '挡住', '视线', '花坛', '显得', '苍翠', '飞舞', '名贵', '药材', '雪花', '巨大', '宝库'],
+              sentences: [
+                '春天，树木抽出新的枝条，长出嫩绿的叶子。',
+                '早晨，雾从山谷里升起来，整个森林浸在乳白色的浓雾里。',
+                '小兴安岭一年四季景色诱人，是一座美丽的大花园，也是一座巨大的宝库。'
+              ],
+              duan: [
+                '总起：小兴安岭有数不清的树木，像绿色的海洋。',
+                '春天：树木抽枝长叶，积雪融化，小溪淙淙，小鹿散步。',
+                '夏天：树木葱葱茏茏，雾从山谷升起，野花像大花坛。',
+                '秋天：白桦、栎树叶黄，松柏苍翠，山葡萄、榛子、蘑菇、人参。',
+                '冬天：雪花飞舞，黑熊冬眠，紫貂捕兔，松鼠靠松子过日子。',
+                '总结：美丽的大花园，巨大的宝库。'
+              ],
+              bei: '',
+              cuo: ['“袋”是“代”下加“衣”；“挡”是提手旁加“当”。', '“视”是示字旁加“见”；“坛”是土字旁加“云”。', '“刮”是“舌”加立刀，与“乱”区分。', '“浸”读 jìn；“榛”读 zhēn；“貂”读 diāo。'],
+              kao: ['按春、夏、秋、冬的顺序写景（高频）。', '体会“抽出”“浸”等词语好在哪里。', '总—分—总结构。', '选一个季节去小兴安岭旅游，说理由。']
+            },
+            {
+              id: 'u6g', kind: 'garden', no: '园', title: '语文园地六', type: '园地',
+              meta: '关键句 · 《早发白帝城》', tags: ['关键句', '《早发白帝城》'],
+              daily: { title: '早发白帝城', meta: '[唐] 李白', lines: ['朝辞白帝彩云间，', '千里江陵一日还。', '两岸猿声啼不住，', '轻舟已过万重山。'] },
+              parts: [
+                { h: '交流平台', list: ['一段话的开头、中间或末尾，常常有一句表达主要意思的话，就是关键句。', '找到关键句，可以帮助我们更好地理解一段话的意思。', '习作时也可以学着围绕一个意思写。'] },
+                { h: '识字加油站', list: ['虫字旁：蝌蚪、飞蛾、螃蟹。', '鱼字旁：鲤鱼、鲫鱼、鲨鱼。'] },
+                { h: '词句段运用', list: ['叠词：懒洋洋、慢腾腾、颤巍巍、兴冲冲、静悄悄、空荡荡、乱糟糟、闹哄哄。', '用“车站的人可真多……”“我喜欢夏天的夜晚……”开头说一段话。'] }
+              ],
+              kao: ['找关键句，理解一段话的意思。', '虫字旁、鱼字旁的字。', '叠词的积累与运用。', '背诵《早发白帝城》。']
+            }
+          ]
+        },
+        {
+          id: 7, name: '第七单元', short: '七', color: '#6f8f3f',
+          theme: '大自然赐给我们许多珍贵的礼物，你发现了吗？',
+          goals: ['感受课文生动的语言，积累喜欢的语句', '留心生活，把自己的想法记录下来'],
+          writing: { title: '习作：我有一个想法', points: ['写一种现象或问题', '把现象和自己的想法写清楚', '有改进办法或建议也可以写下来'] },
+          speaking: { title: '口语交际：身边的“小事”', points: ['清楚地表达自己的看法', '汇总小组意见时，尽量反映每个人的想法'] },
+          nodes: [
+            {
+              id: 'u7l21', kind: 'lesson', no: '21', title: '大自然的声音', type: '精读', src: '选自人教版课本',
+              meta: '风、水、动物', tags: ['背诵2-3段', '总分'],
+              write: '妙 演 奏 琴 感 受 激 击 器 滴 敲 鸣 诉',
+              read: '妙 奏 呢 喃 伟 击 汇 喳 唧 哩',
+              words: ['美妙', '音乐家', '演奏', '感受', '激动', '合奏', '乐曲', '充满', '乐器', '雨滴', '滴答', '所有', '河流', '轻快', '告诉'],
+              sentences: [
+                '大自然有许多美妙的声音。',
+                '风，是大自然的音乐家。',
+                '水，也是大自然的音乐家。',
+                '动物是大自然的歌手。'
+              ],
+              duan: [
+                '总起：大自然有许多美妙的声音。',
+                '风：微风轻轻柔柔像呢喃细语，狂风合奏出雄伟的乐曲。',
+                '水：小雨滴敲敲打打，小溪、河流、大海唱起歌。',
+                '动物：鸟叫、虫鸣、青蛙的歌唱。',
+                '总结：它们在歌唱，很快乐。'
+              ],
+              bei: '背诵第 2—3 自然段。',
+              cuo: ['“奏”下部是“天”，不要写成“夭”。', '“琴”下部是“今”，不是“令”；上面是两个“王”。', '“滴”是三点水加“啇”；“敲”右边是“攴”。', '“呢喃”读 ní nán；“汹涌澎湃”读 xiōng yǒng péng pài。'],
+              kao: ['背诵第 2—3 自然段（高频）。', '课文围绕“大自然有许多美妙的声音”写了风、水、动物。', '体会拟人、比喻的表达效果。', '积累描写声音的词语，仿写“厨房是一个音乐厅……”。']
+            },
+            {
+              id: 'u7l22', kind: 'lesson', no: '22', title: '读不完的大书', type: '精读', src: '朱维之',
+              meta: '朱维之 · 大自然', tags: ['生动语言', '总分总'],
+              write: '读 虾 麻 勇 蚂 蚁 短 栽 梨 寸 柔 摇 册',
+              read: '仅 麻 旋 佩 姿 态 梨 笋 寸 副 爽',
+              words: ['高远', '沉思', '麻雀', '蚂蚁', '搬家', '井然', '勇敢', '精神', '趣味', '鲜美', '如同', '温柔', '摇摆', '倒影', '无穷', '无尽', '乐趣'],
+              sentences: [
+                '我五六岁时，就喜欢到大自然中去寻找好玩的东西。',
+                '小麻雀叽叽喳喳、蹦蹦跳跳的，叫人愉悦。',
+                '大自然是一本看不完的大画册，是一部永远读不完的大书，里面有无穷的奥秘，有无尽的乐趣。'
+              ],
+              duan: [
+                '总起：小时候喜欢到大自然中寻找好玩的东西。',
+                '动物：麻雀、老鹰、蚂蚁，各有特点。',
+                '植物：花、草、果树，千姿百态。',
+                '竹子和棕榈：长得快、高大挺拔，各有情趣。',
+                '总结：大自然是一本看不完的大画册、读不完的大书。'
+              ],
+              bei: '',
+              cuo: ['“麻”是广字头加“林”。', '“蚂”是虫字旁加“马”，“蚁”是虫字旁加“义”。', '“栽”左下是“木”，“载”左下是“车”，“裁”左下是“衣”。', '“柔”上部是“矛”，下部是“木”。'],
+              kao: ['课文写了大自然中哪些“好玩的东西”。', '体会生动语言的表达效果，摘抄喜欢的句子。', '总分总结构。', '仿照课文写一写自己在大自然中的发现。']
+            },
+            {
+              id: 'u7l23', kind: 'lesson', no: '23', title: '父亲、树林和鸟', type: '精读', src: '牛汉',
+              meta: '牛汉 · 父亲与鸟', tags: ['人物形象', '句子含义'],
+              write: '朝 雾 蒙 鼻 总 抖 露 湿 吸 猎 翅 膀 重',
+              read: '黎 凝 畅 瞬 猎',
+              words: ['父亲', '童年', '雾蒙蒙', '轻声', '生怕', '惊动', '气息', '总是', '抖动', '露水', '呼吸', '时刻', '猎人', '翅膀', '沉重'],
+              sentences: [
+                '父亲一生最喜欢树林和歌唱的鸟。',
+                '林子里有不少鸟。',
+                '我真高兴，父亲不是猎人。'
+              ],
+              duan: [
+                '父亲一生最喜欢树林和鸟。',
+                '黎明时，父亲带“我”经过树林，望了又望、闻了又闻，断定林子里有不少鸟。',
+                '父亲讲鸟的生活习性：过夜、抖动羽毛、呼吸、准备歌唱。',
+                '父亲说黎明时鸟的翅膀潮湿，飞起来沉重，容易被猎人打中。',
+                '“我”真高兴，父亲不是猎人。'
+              ],
+              bei: '',
+              cuo: ['“蒙”是草字头，下部不要写错；“鼻”是“自”加“田”加“廾”。', '“露”是多音字：露水 lù、露馅 lòu。', '“重”是多音字：沉重 zhòng、重新 chóng。', '“瞬”读 shùn；“凝”读 níng。'],
+              kao: ['为什么说“我真高兴，父亲不是猎人”（高频）。', '父亲是个怎样的人：爱鸟、懂鸟、善于观察、热爱自然。', '体会加点词语的表达效果（“幽深的雾蒙蒙的树林”等）。', '学习带着问题默读。']
+            },
+            {
+              id: 'u7g', kind: 'garden', no: '园', title: '语文园地七', type: '园地',
+              meta: '摘抄 · 《采莲曲》', tags: ['摘抄', '《采莲曲》'],
+              daily: { title: '采莲曲', meta: '[唐] 王昌龄', lines: ['荷叶罗裙一色裁，', '芙蓉向脸两边开。', '乱入池中看不见，', '闻歌始觉有人来。'] },
+              parts: [
+                { h: '交流平台', list: ['读书时画出写得好的语句，记录在摘抄本上。', '可以分类摘抄，把描写同类事物的语句归在一起。', '遇到生动的语句，在旁边写写感受，特别喜欢的还可以背下来，并注明出处。'] },
+                { h: '词句段运用', list: ['“得”字句：声音小得几乎听不见了；王老师急得直跺脚；他跑得像兔子一样快。', '顶真句式：小溪淙淙，流向河流；河流潺潺，流向大海……；弯弯的月亮下面是那弯弯的小桥……'] },
+                { h: '书写提示', list: ['撇和捺写得舒展，字形就优美。'] }
+              ],
+              kao: ['“得”字句的仿写（高频）。', '顶真句式的发现与续写。', '摘抄的方法。', '背诵《采莲曲》。']
+            }
+          ]
+        },
+        {
+          id: 8, name: '第八单元', short: '八', color: '#9c6b3f',
+          theme: '美好的品质，犹如温暖的阳光，带给我们希望和力量。',
+          goals: ['学习带着问题默读，理解课文的意思', '学写一件简单的事'],
+          writing: { title: '习作：那次玩得真高兴', points: ['按顺序把玩的过程写清楚', '写出当时快乐的心情', '正确使用标点，读给别人听并修改'] },
+          speaking: { title: '口语交际：请教', points: ['在别人方便的时候请教', '把需要解决的问题说清楚', '不管别人是否帮上忙都要道谢，不清楚的地方及时追问'] },
+          nodes: [
+            {
+              id: 'u8l24', kind: 'lesson', no: '24', title: '司马光', type: '精读', src: '《宋史·司马光传》',
+              meta: '文言文 · 背诵全文', tags: ['文言文', '背诵课文'],
+              write: '司 庭 登 跌 众 弃 持',
+              read: '司 跌 皆 弃 持',
+              words: ['群儿', '戏于庭', '登瓮', '足跌', '没水中', '众皆弃去', '持石', '击瓮', '水迸'],
+              sentences: [
+                '群儿戏于庭，一儿登瓮，足跌没水中。',
+                '众皆弃去，光持石击瓮破之，水迸，儿得活。'
+              ],
+              duan: [
+                '起因：一群小孩在庭院里玩，一个小孩爬上水瓮，失足掉进水里。',
+                '经过：别的孩子都跑了，司马光拿起石头砸破水瓮。',
+                '结果：水涌出来，小孩得救了。'
+              ],
+              bei: '朗读并背诵课文，注意词句间的停顿。',
+              cuo: ['“庭”是广字头加“廷”；“瓮”读 wèng。', '“皆”读 jiē；“迸”读 bèng。', '“没”在文中读 mò，意为“淹没”。', '文言文的停顿：群儿/戏于庭，一儿/登瓮，足跌/没水中。'],
+              kao: ['背诵课文（高频）。', '借助注释翻译句子、讲故事。', '文言文与现代文的不同：语言简练。', '司马光的品质：机智、勇敢、遇事不慌。']
+            },
+            {
+              id: 'u8l25', kind: 'lesson', no: '25', title: '灰雀', type: '精读', src: '阿列克谢耶夫',
+              meta: '列宁与男孩', tags: ['对话心理', '诚实'],
+              write: '郊 养 粉 谷 粒 男 或 者 冻 冷 惜 肯 诚',
+              read: '宁 胸 脯 惹 仰 渣 或 者 惜 诚',
+              words: ['郊外', '养病', '跳动', '欢快', '谷粒', '男孩', '或者', '严寒', '本来', '可惜', '肯定', '诚实'],
+              sentences: [
+                '列宁每次走到白桦树下，都要停下来，仰望这三只欢快的灰雀，还经常给它们带来面包渣和谷粒。',
+                '列宁也没再问那个男孩，因为他已经知道，男孩是诚实的。'
+              ],
+              duan: [
+                '列宁在公园里喜爱三只灰雀，常给它们带食物。',
+                '一只深红胸脯的灰雀不见了，列宁问男孩，男孩说没看见。',
+                '列宁自言自语地说可惜，男孩受到触动，肯定地说灰雀会回来。',
+                '第二天灰雀果然回来了，列宁没有追问，因为他知道男孩是诚实的。'
+              ],
+              bei: '',
+              cuo: ['“郊”是耳朵旁加“交”；“粒”是米字旁加“立”。', '“惜”是竖心旁加“昔”；“诚”是言字旁加“成”。', '“胸脯”读 xiōng pú；“婉转”读 wǎn zhuǎn。', '“仰望”的“仰”不要多写一撇。'],
+              kao: ['分角色朗读，读出对话的语气。', '列宁和小男孩对话时各自心里想什么（高频）。', '从哪里看出列宁和小男孩喜爱灰雀。', '列宁的善解人意、男孩的诚实。']
+            },
+            {
+              id: 'u8l26', kind: 'lesson', no: '26', title: '手术台就是阵地', type: '精读', src: '周而复',
+              meta: '白求恩 · 阵地', tags: ['环境描写', '人物品质'],
+              write: '术 斗 焰 刚 烈 离 血 仍 取 匆 险',
+              read: '斗 棒 恩 大 撤 险 瓦 帘 迅 速 夺 秒',
+              words: ['手术台', '阵地', '战斗', '打响', '气焰', '刚刚', '不断', '激烈', '眼球', '血丝', '烟雾', '仍然', '取出', '匆匆', '离开', '危险', '转告'],
+              sentences: [
+                '手术台是医生的阵地。战士们没有离开他们的阵地，我怎么能离开自己的阵地呢？',
+                '他已经两天两夜没休息了，眼球上布满了血丝。',
+                '白求恩大夫在手术台旁，连续工作了六十九个小时。'
+              ],
+              duan: [
+                '1939 年春，齐会战斗打响，白求恩在小庙里给伤员做手术。',
+                '炮弹落在周围，白求恩仍然镇定地做手术。',
+                '部长劝他撤离，他说“手术台是医生的阵地”，坚持留下。',
+                '战斗进行了三天三夜，白求恩连续工作六十九个小时。'
+              ],
+              bei: '',
+              cuo: ['“焰”是火字旁加“臽”；“烈”下部是四点底。', '“血”在“血丝”中读 xuè。', '“仍”读 réng；“匆”不要多一点。', '“镊子”读 niè zi；“争分夺秒”不要写成“争分夺妙”。'],
+              kao: ['找出描写战斗激烈的内容，体会环境描写的作用。', '理解“手术台就是阵地”的含义（高频）。', '词语辨析：陆续、继续、连续。', '白求恩的品质：坚守岗位、舍己为人、国际主义精神。']
+            },
+            {
+              id: 'u8l27', kind: 'lesson', no: '27', title: '一个粗瓷大碗', type: '略读', src: '选自人教版课本',
+              meta: '赵一曼 · 粗瓷大碗', tags: ['默读', '细节'],
+              write: '', read: '陈 曼 联 缸 还 粱 顿 侦',
+              words: ['陈列', '政治委员', '仅仅', '认出', '挂包', '粗瓷大碗', '搪瓷缸子', '为难', '高粱', '病号灶', '炊事棚'],
+              sentences: [
+                '这个碗，赵一曼仅仅用过一次，但是抗联的老战士都能认出来。',
+                '赵一曼端着碗轻轻走进炊事棚，趁人不注意的时候，把碗里的饭倒进锅里，又从另一口锅里盛了半碗野菜粥。'
+              ],
+              duan: [
+                '博物馆里陈列着一个粗瓷大碗，是赵一曼用过的。',
+                '通讯员送来大碗，赵一曼让他还回去；通讯员还是用它盛了高粱米饭。',
+                '赵一曼把饭倒回锅里，换成半碗野菜粥。',
+                '第二天她“又没有碗了”——碗成了七班的菜盆。'
+              ],
+              bei: '',
+              cuo: ['“瓷”读 cí；“缸”读 gāng。', '“粱”下部是“米”（高粱），与“桥梁”的“梁”区分。', '“还”是多音字：还给 huán、还有 hái。', '“侦”读 zhēn；“顿”读 dùn。'],
+              kao: ['围绕“粗瓷大碗”讲了一件什么事。', '赵一曼的品质：艰苦朴素、以身作则、关心战士。', '从细节描写中体会人物品质。']
+            },
+            {
+              id: 'u8g', kind: 'garden', no: '园', title: '语文园地八', type: '园地',
+              meta: '默读 · 名言', tags: ['默读', '词语辨析'],
+              daily: { title: '日积月累 · 四句名言', meta: '关于仁爱与言语', lines: ['不迁怒，不贰过。——《论语》', '爱人若爱其身。——《墨子》', '仁者爱人，有礼者敬人。——《孟子》', '与人善言，暖于布帛；伤人以言，深于矛戟。——《荀子》'] },
+              parts: [
+                { h: '交流平台', list: ['默读时不要发出声音，也尽量不要用手指着读，否则会影响阅读速度。', '默读时随时画出不认识的字、不理解的词语，读完再想办法弄清楚。', '带着问题边读边思考，没读懂的地方做标记，联系上下文或向别人请教。'] },
+                { h: '识字加油站', list: ['目字旁：眨、瞪、瞅、眶、睹。', '词语：眨眼、眼眶、怒目圆睁、目瞪口呆、耳闻目睹。'] },
+                { h: '词句段运用', list: ['区分“陆续、继续、连续”：陆续—先先后后；继续—接着做；连续—一个接一个不断。', '购物清单要分类列出，既方便又不会遗漏。'] }
+              ],
+              kao: ['“陆续、继续、连续”的辨析与运用（高频）。', '默读的方法与要求。', '目字旁的字。', '背诵四句名言并理解意思。']
+            }
+          ]
+        }
+      ] };
+
+      var RECITE = [
+        { u: 1, t: '《所见》[清] 袁枚', k: '园地一 · 古诗' },
+        { u: 2, t: '《山行》[唐] 杜牧', k: '第 4 课 · 默写' },
+        { u: 2, t: '《赠刘景文》[宋] 苏轼', k: '第 4 课 · 古诗' },
+        { u: 2, t: '《夜书所见》[宋] 叶绍翁', k: '第 4 课 · 古诗' },
+        { u: 2, t: '《秋天的雨》第 2 自然段', k: '第 6 课 · 段落' },
+        { u: 2, t: '描写秋天的九个词语', k: '园地二 · 词语' },
+        { u: 3, t: '关于“理”的三句谚语', k: '园地三 · 谚语' },
+        { u: 4, t: '关于团结的四句谚语', k: '园地四 · 谚语' },
+        { u: 6, t: '《望天门山》[唐] 李白', k: '第 17 课 · 默写' },
+        { u: 6, t: '《饮湖上初晴后雨》[宋] 苏轼', k: '第 17 课 · 古诗' },
+        { u: 6, t: '《望洞庭》[唐] 刘禹锡', k: '第 17 课 · 古诗' },
+        { u: 6, t: '《早发白帝城》[唐] 李白', k: '园地六 · 古诗' },
+        { u: 7, t: '《采莲曲》[唐] 王昌龄', k: '园地七 · 古诗' },
+        { u: 7, t: '《大自然的声音》第 2—3 自然段', k: '第 21 课 · 段落' },
+        { u: 8, t: '《司马光》全文', k: '第 24 课 · 文言文' },
+        { u: 8, t: '关于仁爱与言语的四句名言', k: '园地八 · 名言' }
+      ];
+
+      var FINAL = [
+        { h: '字词积累', icon: '✍️', list: [
+          '250 个会写字，重点关注易错笔画：绒、舞、寒、翠、嘴、焰、粱、鼻。',
+          '多音字：假、几、中、处、挑、曲、扇、盛、磨、参、数、载、露、重、差、模、禁、压、还。',
+          '形近字：绒/戒、耍/要、钓/钩、栽/载/裁、梁/粱、历/厉、末/未、孤/弧。',
+          '四字词语与叠词：五彩缤纷、严严实实、银光闪闪、懒洋洋、静悄悄、闹哄哄。'
+        ] },
+        { h: '句子表达', icon: '💬', list: [
+          '比喻、拟人、排比句的辨析与仿写。',
+          '排比“从……从……从……”；仿写“它把……给了……”“……一来，他们便……”。',
+          '“得”字句：……得……；顶真句式接龙续写。',
+          '引号的三种用法；用修改符号改正、增补、删除。',
+          '把句子写具体：加上动作、神态、环境描写。'
+        ] },
+        { h: '阅读理解', icon: '🔍', list: [
+          '关注有新鲜感的词句；用查字典、联系上下文等方法理解词语。',
+          '一边读一边预测：题目、插图、内容线索、生活经验（第 12—14 课）。',
+          '找关键句（中心句），理解一段话的意思（第 18—20 课）。',
+          '留心观察，体会事物的变化（第 15—16 课）。',
+          '带着问题默读，概括主要内容，体会人物品质（第 8、23—27 课）。'
+        ] },
+        { h: '习作表达', icon: '📝', list: [
+          '八次习作：猜猜他是谁、写日记、编童话、续写故事、缤纷世界、这儿真美、我有一个想法、那次玩得真高兴。',
+          '日记格式：日期、星期、天气；写真实的事和感受。',
+          '围绕一个意思写；按顺序写事；抓住特点写人。',
+          '用修改符号改习作，读给别人听再修改。'
+        ] }
+      ];
+
+      var TYPE_META = {
+        '精读': { cls: 'type-jing', label: '精读课文' },
+        '略读': { cls: 'type-skim', label: '略读课文' },
+        '园地': { cls: 'type-garden', label: '语文园地' },
+        '整本书': { cls: 'type-book', label: '整本书阅读' },
+        '例文': { cls: 'type-book', label: '习作例文' }
+      };
+
+      var navEl = document.getElementById('unitNav');
+      var timelineEl = document.getElementById('timeline');
+      var detailEl = document.getElementById('detail');
+
+      function charsHtml(str, cls) {
+        if (!str) return '';
+        return str.split(' ').filter(function (c) { return c; }).map(function (c) {
+          return '<span class="char ' + cls + '">' + c + '</span>';
+        }).join('');
+      }
+      function countChars(str) {
+        return str ? str.split(' ').filter(function (c) { return c; }).length : 0;
+      }
+      function findUnit(uid) {
+        for (var i = 0; i < DATA.units.length; i++) {
+          if (String(DATA.units[i].id) === String(uid)) return DATA.units[i];
+        }
+        return null;
+      }
+      function findNode(nid) {
+        for (var i = 0; i < DATA.units.length; i++) {
+          var u = DATA.units[i];
+          for (var j = 0; j < u.nodes.length; j++) {
+            if (u.nodes[j].id === nid) return { unit: u, node: u.nodes[j] };
+          }
+        }
+        return null;
+      }
+      function reciteOf(unitId) {
+        return RECITE.filter(function (r) { return r.u === Number(unitId); });
+      }
+      function tagHtml(t) { return '<span class="tag">' + t + '</span>'; }
+
+      /* ---------- 单元导航 ---------- */
+      navEl.innerHTML = '<button type="button" data-view="overview" class="active">总览</button>' +
+        DATA.units.map(function (u) {
+          return '<button type="button" data-unit="' + u.id + '">第' + u.short + '单元</button>';
+        }).join('');
+
+      /* ---------- 时间线 ---------- */
+      DATA.units.forEach(function (u) {
+        var sec = document.createElement('section');
+        sec.className = 'unit';
+        sec.setAttribute('data-unit', u.id);
+        sec.style.setProperty('--uc', u.color);
+        sec.style.setProperty('--cols', u.nodes.length);
+        sec.style.background = u.color + '0e';
+        sec.style.borderColor = u.color + '33';
+
+        var head = document.createElement('div');
+        head.className = 'unit-head';
+        head.setAttribute('data-unit', u.id);
+        head.setAttribute('role', 'button');
+        head.tabIndex = 0;
+        head.setAttribute('title', '点击查看' + u.name + '单元概览');
+        head.innerHTML =
+          '<div class="unit-top"><span class="unit-name">' + u.name + '</span>' +
+          '<span class="unit-badge">' + u.nodes.length + ' 个学习点</span>' +
+          '<span class="unit-more">单元概览 ›</span></div>' +
+          '<div class="unit-theme">' + u.theme + '</div>' +
+          '<div class="unit-goals">' + u.goals.map(function (g) { return '<span>' + g + '</span>'; }).join('') + '</div>';
+
+        var track = document.createElement('div');
+        track.className = 'unit-track';
+        var axis = document.createElement('div');
+        axis.className = 'axis';
+        var row = document.createElement('div');
+        row.className = 'lesson-row';
+
+        u.nodes.forEach(function (n, i) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lesson ' + (i % 2 === 0 ? 'down' : 'up') + ' ' + TYPE_META[n.type].cls;
+          btn.setAttribute('data-id', n.id);
+          var badge = n.bei ? '<span class="l-badge">背</span>' : '';
+          btn.innerHTML =
+            '<span class="stick"></span><span class="dot"></span>' +
+            '<span class="lesson-card">' +
+              '<span class="l-top"><span class="l-no">' + n.no + '</span>' +
+              '<span class="l-type">' + TYPE_META[n.type].label + '</span>' + badge + '</span>' +
+              '<span class="l-title">' + n.title + '</span>' +
+              '<span class="l-meta">' + (n.meta || '') + '</span>' +
+            '</span>';
+          row.appendChild(btn);
+        });
+
+        track.appendChild(axis);
+        track.appendChild(row);
+        sec.appendChild(head);
+        sec.appendChild(track);
+        timelineEl.appendChild(sec);
+      });
+
+      function setNavActive(uid) {
+        var btns = navEl.querySelectorAll('button');
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          var on = (uid == null) ? b.hasAttribute('data-view')
+            : String(b.getAttribute('data-unit')) === String(uid);
+          b.classList.toggle('active', on);
+        }
+      }
+      function markCard(nid) {
+        var cards = timelineEl.querySelectorAll('.lesson.active');
+        for (var i = 0; i < cards.length; i++) cards[i].classList.remove('active');
+        if (!nid) return;
+        var el = timelineEl.querySelector('.lesson[data-id="' + nid + '"]');
+        if (el) el.classList.add('active');
+      }
+      function scrollToUnit(uid) {
+        var el = timelineEl.querySelector('.unit[data-unit="' + uid + '"]');
+        if (!el) return;
+        timelineEl.scrollTo({ left: Math.max(0, el.offsetLeft - 18), behavior: 'smooth' });
+      }
+      function maybeScrollDetail() {
+        var r = detailEl.getBoundingClientRect();
+        if (r.top > window.innerHeight - 160) {
+          detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      /* ---------- 总览 ---------- */
+      function showOverview() {
+        setNavActive(null);
+        markCard(null);
+        var ovUnits = DATA.units.map(function (u) {
+          var lessons = u.nodes.filter(function (n) { return n.kind === 'lesson'; }).length;
+          var rs = reciteOf(u.id).length;
+          return '<button type="button" class="ov-unit" data-unit="' + u.id + '" style="--uc:' + u.color + '">' +
+            '<span class="n">' + u.name + '</span>' +
+            '<span class="th">' + u.theme + '</span>' +
+            '<span class="cnt">' + u.goals.join(' · ') + ' ｜ ' + lessons + ' 篇课文 · 背诵 ' + rs + ' 项</span>' +
+          '</button>';
+        }).join('');
+
+        var rows = RECITE.map(function (r) {
+          var u = findUnit(r.u);
+          return '<div class="recite-row">' +
+            '<span class="u" style="background:' + u.color + '">第' + u.short + '单元</span>' +
+            '<span class="t">' + r.t + '</span>' +
+            '<span class="k">' + r.k + '</span>' +
+          '</div>';
+        }).join('');
+
+        var finals = FINAL.map(function (f) {
+          return '<div class="final-card"><h3>' + f.icon + ' ' + f.h + '</h3><ul>' +
+            f.list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+        }).join('');
+
+        detailEl.innerHTML =
+          '<div class="overview">' +
+            '<h2>🧭 一学期的学习路线</h2>' +
+            '<p class="ov-intro">时间线从第一单元排到第八单元，每个方框是一课、一个语文园地或一次习作实践。点击任意卡片，就能看到这一课的重点字、重点词、重点句、段落脉络、背诵任务、易错提醒和考点；点击单元标题，可以查看单元目标、习作和口语交际要求。</p>' +
+            '<div class="ov-units">' + ovUnits + '</div>' +
+            '<div class="ov-block"><h2>📖 背诵 · 默写清单 <span class="tag y">共 ' + RECITE.length + ' 项</span></h2>' +
+              '<div class="recite-list">' + rows + '</div></div>' +
+            '<div class="ov-block"><h2>🎯 期末考点速览</h2><div class="final-grid">' + finals + '</div></div>' +
+          '</div>';
+      }
+
+      /* ---------- 单元概览 ---------- */
+      function showUnit(uid) {
+        var u = findUnit(uid);
+        if (!u) return;
+        setNavActive(u.id);
+        markCard(null);
+
+        var links = u.nodes.map(function (n) {
+          var prefix = n.kind === 'lesson' ? '第' + n.no + '课 ' : '';
+          return '<li><span class="link" role="button" tabindex="0" data-node="' + n.id + '">' +
+            prefix + n.title + '</span>' +
+            '<span class="tag b">' + TYPE_META[n.type].label + '</span></li>';
+        }).join('');
+
+        var recites = reciteOf(u.id);
+        var reciteHtml = recites.length
+          ? '<ul>' + recites.map(function (r) { return '<li>' + r.t + ' <span class="mini-label" style="display:inline">（' + r.k + '）</span></li>'; }).join('') + '</ul>'
+          : '<p class="mini-label">本单元没有统一背诵要求，熟读课文、积累词句即可。</p>';
+
+        detailEl.innerHTML =
+          '<div class="detail-head">' +
+            '<div class="d-kicker">单元概览</div>' +
+            '<h2 class="d-title">' + u.name + '</h2>' +
+            '<p style="font-size:0.84rem;color:#6b5a4e;margin-top:0.3rem;line-height:1.7">' + u.theme + '</p>' +
+            '<div class="d-tags">' + u.goals.map(function (g) { return '<span class="tag b">' + g + '</span>'; }).join('') + '</div>' +
+          '</div>' +
+          '<div class="d-grid">' +
+            '<section class="dcard"><h3><span class="em">🎯</span>单元目标</h3><ul>' +
+              u.goals.map(function (g) { return '<li>' + g + '。</li>'; }).join('') + '</ul></section>' +
+            '<section class="dcard"><h3><span class="em">📝</span>' + u.writing.title + '</h3><ul>' +
+              u.writing.points.map(function (p) { return '<li>' + p + '。</li>'; }).join('') + '</ul></section>' +
+            (u.speaking
+              ? '<section class="dcard"><h3><span class="em">🗣️</span>' + u.speaking.title + '</h3><ul>' +
+                u.speaking.points.map(function (p) { return '<li>' + p + '。</li>'; }).join('') + '</ul></section>'
+              : '') +
+            '<section class="dcard"><h3><span class="em">📚</span>本单元学习点</h3><ul class="node-list">' + links + '</ul></section>' +
+            '<section class="dcard"><h3><span class="em">📖</span>背诵任务</h3>' + reciteHtml + '</section>' +
+          '</div>';
+      }
+
+      /* ---------- 课文详情 ---------- */
+      function lessonDetail(u, n) {
+        var kicker = u.name + ' · 第 ' + n.no + ' 课 · ' + TYPE_META[n.type].label +
+          (n.src ? ' · ' + n.src : '');
+        var tags = (n.tags || []).map(tagHtml).join('') +
+          (n.bei ? '<span class="tag r">背诵任务</span>' : '');
+
+        var zi = '<section class="dcard"><h3><span class="em">✍️</span>重点字</h3>';
+        if (n.write) {
+          zi += '<div class="mini-label">会写（' + countChars(n.write) + ' 个）</div><div class="chars">' + charsHtml(n.write, '') + '</div>';
+        }
+        if (n.read) {
+          zi += '<div class="mini-label">会认（' + countChars(n.read) + ' 个）</div><div class="chars">' + charsHtml(n.read, 'read') + '</div>';
+        }
+        zi += '<div class="mini-label">易错笔画、读音详见“易错提醒”。</div></section>';
+
+        var ci = '<section class="dcard"><h3><span class="em">🔤</span>重点词</h3><div class="chips">' +
+          (n.words || []).map(function (w) { return '<span class="chip">' + w + '</span>'; }).join('') +
+          '</div></section>';
+
+        var bei = '<section class="dcard"><h3><span class="em">📖</span>背诵任务</h3>' +
+          (n.bei
+            ? '<div class="bei-box"><b>要求：</b>' + n.bei + '</div>'
+            : '<div class="bei-box" style="background:#fbf7f2;border-color:#ecd9c9;color:#8a6a55">本课没有统一背诵要求，重点是熟读课文、理解内容、积累词句。</div>') +
+          '</section>';
+
+        var duan = '<section class="dcard"><h3><span class="em">🧭</span>段落脉络</h3><ol>' +
+          (n.duan || []).map(function (d) { return '<li>' + d + '</li>'; }).join('') +
+          '</ol></section>';
+
+        var cuo = '<section class="dcard half"><h3><span class="em">⚠️</span>易错提醒</h3><ul>' +
+          (n.cuo || []).map(function (c) { return '<li>' + c + '</li>'; }).join('') +
+          '</ul></section>';
+
+        var ju = '<section class="dcard half"><h3><span class="em">💬</span>重点句</h3>' +
+          (n.sentences || []).map(function (s) { return '<blockquote>' + s + '</blockquote>'; }).join('') +
+          '</section>';
+
+        var kao = '<section class="dcard wide"><h3><span class="em">🎯</span>考点清单</h3><ul>' +
+          (n.kao || []).map(function (k) { return '<li>' + k + '</li>'; }).join('') +
+          '</ul></section>';
+
+        detailEl.innerHTML =
+          '<div class="detail-head">' +
+            '<div class="d-kicker">' + kicker + '</div>' +
+            '<h2 class="d-title">' + n.title + '</h2>' +
+            '<div class="d-tags">' + tags + '</div>' +
+          '</div>' +
+          '<div class="d-grid">' + zi + ci + bei + duan + ju + cuo + kao + '</div>';
+      }
+
+      /* ---------- 园地 / 整本书 ---------- */
+      function gardenDetail(u, n) {
+        var kicker = u.name + ' · ' + TYPE_META[n.type].label;
+        var tags = (n.tags || []).map(tagHtml).join('');
+        var html = '';
+
+        if (n.daily) {
+          html += '<section class="dcard wide"><h3><span class="em">📜</span>日积月累</h3>' +
+            '<div class="poem-box"><div class="pt">' + n.daily.title + '</div>' +
+            (n.daily.meta ? '<div class="pm">' + n.daily.meta + '</div>' : '') +
+            '<div class="pl">' + n.daily.lines.join('<br>') + '</div></div></section>';
+        }
+        (n.parts || []).forEach(function (p) {
+          html += '<section class="dcard"><h3><span class="em">✦</span>' + p.h + '</h3><ul>' +
+            p.list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>';
+        });
+        if (n.kao && n.kao.length) {
+          html += '<section class="dcard wide"><h3><span class="em">🎯</span>考点清单</h3><ul>' +
+            n.kao.map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ul></section>';
+        }
+
+        detailEl.innerHTML =
+          '<div class="detail-head">' +
+            '<div class="d-kicker">' + kicker + '</div>' +
+            '<h2 class="d-title">' + n.title + '</h2>' +
+            '<div class="d-tags">' + tags + '</div>' +
+          '</div>' +
+          '<div class="d-grid">' + html + '</div>';
+      }
+
+      function selectNode(nid, fromDetail) {
+        var found = findNode(nid);
+        if (!found) return;
+        setNavActive(found.unit.id);
+        markCard(nid);
+        if (found.node.kind === 'lesson') lessonDetail(found.unit, found.node);
+        else gardenDetail(found.unit, found.node);
+        if (fromDetail) scrollToUnit(found.unit.id);
+        maybeScrollDetail();
+      }
+      function selectUnit(uid) {
+        showUnit(uid);
+        maybeScrollDetail();
+      }
+
+      /* ---------- 事件 ---------- */
+      navEl.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        if (b.hasAttribute('data-view')) {
+          showOverview();
+          return;
+        }
+        var uid = b.getAttribute('data-unit');
+        selectUnit(uid);
+        scrollToUnit(uid);
+      });
+
+      timelineEl.addEventListener('click', function (e) {
+        if (suppressClick) return;
+        var card = e.target.closest('.lesson');
+        if (card) {
+          selectNode(card.getAttribute('data-id'));
+          return;
+        }
+        var head = e.target.closest('.unit-head');
+        if (head) selectUnit(head.getAttribute('data-unit'));
+      });
+
+      timelineEl.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var head = e.target.closest('.unit-head');
+        if (!head) return;
+        e.preventDefault();
+        selectUnit(head.getAttribute('data-unit'));
+        scrollToUnit(head.getAttribute('data-unit'));
+      });
+
+      detailEl.addEventListener('click', function (e) {
+        var link = e.target.closest('[data-node]');
+        if (link) {
+          selectNode(link.getAttribute('data-node'), true);
+          return;
+        }
+        var ov = e.target.closest('.ov-unit');
+        if (ov) {
+          var uid = ov.getAttribute('data-unit');
+          selectUnit(uid);
+          scrollToUnit(uid);
+        }
+      });
+      detailEl.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var link = e.target.closest('[data-node]');
+        if (!link) return;
+        e.preventDefault();
+        selectNode(link.getAttribute('data-node'), true);
+      });
+
+      document.getElementById('scrollLeft').addEventListener('click', function () {
+        timelineEl.scrollBy({ left: -440, behavior: 'smooth' });
+      });
+      document.getElementById('scrollRight').addEventListener('click', function () {
+        timelineEl.scrollBy({ left: 440, behavior: 'smooth' });
+      });
+
+      /* 鼠标拖动时间线 */
+      var dragState = null;
+      var suppressClick = false;
+      timelineEl.addEventListener('pointerdown', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        if (e.button !== 0) return;
+        dragState = { x: e.clientX, left: timelineEl.scrollLeft, moved: false };
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!dragState) return;
+        var dx = e.clientX - dragState.x;
+        if (!dragState.moved && Math.abs(dx) > 6) {
+          dragState.moved = true;
+          timelineEl.classList.add('dragging');
+        }
+        if (dragState.moved) {
+          timelineEl.scrollLeft = dragState.left - dx;
+          e.preventDefault();
+        }
+      });
+      window.addEventListener('pointerup', function () {
+        if (!dragState) return;
+        if (dragState.moved) {
+          suppressClick = true;
+          setTimeout(function () { suppressClick = false; }, 0);
+        }
+        dragState = null;
+        timelineEl.classList.remove('dragging');
+      });
+      timelineEl.addEventListener('click', function (e) {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      showOverview();
+    })();
+  </script>
+</body>
+</html>

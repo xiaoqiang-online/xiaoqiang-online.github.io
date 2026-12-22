@@ -25,6 +25,24 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
     .back:hover { background: #fef0ec; }
+    .study-entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin: 0.15rem 0 0.55rem;
+      padding: 0.55rem 0.85rem;
+      background: linear-gradient(90deg, #fff4ec 0%, #fde8d8 100%);
+      border: 1px solid #f0d4c0;
+      border-radius: 10px;
+      color: #8a4b3a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .study-entry:hover { background: linear-gradient(90deg, #fff0e4, #fbdcc6); color: #c0392b; }
+    .study-entry .arrow { color: #c0392b; font-weight: 700; white-space: nowrap; }
     .shell {
       max-width: min(1480px, 98vw);
       margin: 0 auto;
@@ -409,6 +427,11 @@
       <h1>📖 语文 · 古诗时间地图</h1>
       <p class="stat-line" id="statLine">共收录 0 首</p>
     </div>
+
+    <a class="study-entry" href="chinese-grade3-1.html">
+      <span>📚 三年级上册 · 课文学习地图 —— 重点字词句段 · 背诵 · 易错 · 考点</span>
+      <span class="arrow">进入 →</span>
+    </a>
 
     <div class="filter-group">
       <div class="filter-row">
