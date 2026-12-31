@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语文 · 三上期末阅读理解 · 四大常考题型</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 18px; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      color: #333;
+      padding: 0.7rem;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      padding: 0.5rem 0.95rem;
+      background: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #e74c3c;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .back:hover { background: #fef0ec; }
+    .shell {
+      max-width: min(1500px, 98vw);
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 0.95rem 1.05rem 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+    }
+    h1 { color: #c0392b; font-size: 1.5rem; }
+    .sub-line { font-size: 0.92rem; color: #8a6a55; margin-top: 0.22rem; }
+    .head-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-size: 0.84rem;
+      color: #8a5a2b;
+      background: #fff7ef;
+      border: 1px solid #f0d4c0;
+      border-radius: 999px;
+      padding: 0.2rem 0.68rem;
+    }
+
+    .jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.6rem 0 0.5rem;
+    }
+    .jump-chip {
+      font-family: inherit;
+      font-size: 0.95rem;
+      border: 1px solid #f0d4c0;
+      background: #fff;
+      color: #8a6a55;
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .jump-chip:hover { border-color: #e6b392; color: #c0392b; }
+    .jump-chip.active { background: #e74c3c; border-color: #e74c3c; color: #fff; }
+    .jump-chip .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 0.35rem;
+      vertical-align: 1px;
+      background: var(--dc, #e74c3c);
+    }
+    .jump-chip.active .dot { background: #fff; }
+    .tools { margin-left: auto; display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    .tools button {
+      font-family: inherit;
+      border: 1px solid #e0b892;
+      background: #fff7ef;
+      color: #8a5a2b;
+      border-radius: 8px;
+      height: 34px;
+      min-width: 38px;
+      padding: 0 0.65rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+    .tools button:hover { background: #fde8d8; }
+    .tools .wide { font-size: 0.88rem; font-weight: 600; }
+    .zoom-badge {
+      font-size: 0.86rem;
+      color: #8a6a55;
+      background: #f7f1ea;
+      border-radius: 999px;
+      padding: 0.22rem 0.7rem;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .viewer {
+      position: relative;
+      height: clamp(420px, calc(100vh - 315px), 820px);
+      border: 1px solid #f0d4c0;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,236,210,0.75), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(252,182,159,0.45), transparent 46%),
+        #fdf6ef;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .viewer.dragging { cursor: grabbing; }
+    .stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1895px;
+      height: 703px;
+    }
+    .stage img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      user-select: none;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 6px 26px rgba(90,60,30,0.16);
+    }
+    .viewer-loading, .viewer-error {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1rem;
+      color: #a08070;
+      background: #fdf6ef;
+    }
+    .viewer-error { display: none; flex-direction: column; gap: 0.6rem; }
+    .viewer-error a { color: #c0392b; font-weight: 600; }
+
+    .summary { margin-top: 1.1rem; }
+    .summary h2 { font-size: 1.18rem; color: #a0522d; margin-bottom: 0.55rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.7rem;
+    }
+    .card {
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      background: #fff;
+      border: 1px solid #f4e2d3;
+      border-top: 4px solid var(--cc);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem 0.8rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(0,0,0,0.08); }
+    .card.active { box-shadow: 0 0 0 2px var(--cc); }
+    .card h3 {
+      font-size: 1.02rem;
+      color: var(--cc);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .card h3 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--cc);
+      color: #fff;
+      font-size: 0.8rem;
+      flex: 0 0 auto;
+    }
+    .card ul { padding-left: 1.15rem; font-size: 0.9rem; line-height: 1.75; color: #4a4a4a; }
+    .card li { margin-bottom: 0.16rem; }
+    .card li::marker { color: var(--cc); }
+    .card .tip {
+      margin-top: 0.45rem;
+      font-size: 0.84rem;
+      color: #8a6a55;
+      background: #fdf6ef;
+      border-radius: 6px;
+      padding: 0.38rem 0.55rem;
+      line-height: 1.65;
+    }
+    .foot-note {
+      margin-top: 0.9rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #a08070;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 0.45rem; }
+      .shell { padding: 0.75rem 0.7rem 0.9rem; }
+      h1 { font-size: 1.24rem; }
+      .sub-line { font-size: 0.84rem; }
+      .tools { margin-left: 0; }
+      .viewer { height: 58vh; min-height: 340px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="chinese.html">← 返回语文</a>
+  <div class="shell">
+    <header class="head-row">
+      <div>
+        <h1>🔎 三上期末阅读理解 · 四大常考题型</h1>
+        <p class="sub-line">解释词语 · 预测 · 体会有新鲜感的词句 · 找中心句 —— 一张图看懂答题方法</p>
+      </div>
+      <div class="head-meta">
+        <span class="pill">说明方法</span>
+        <span class="pill">答题公式</span>
+        <span class="pill">课文示例</span>
+      </div>
+    </header>
+
+    <div class="jump-row">
+      <button type="button" class="jump-chip active" data-view="all">全景</button>
+      <button type="button" class="jump-chip" data-view="a" style="--dc:#e8703f"><span class="dot"></span>一、解释词语</button>
+      <button type="button" class="jump-chip" data-view="b" style="--dc:#d98a1c"><span class="dot"></span>二、预测</button>
+      <button type="button" class="jump-chip" data-view="c" style="--dc:#7e9a2e"><span class="dot"></span>三、新鲜感词句</button>
+      <button type="button" class="jump-chip" data-view="d" style="--dc:#2f8fae"><span class="dot"></span>四、找中心句</button>
+      <div class="tools">
+        <button type="button" id="zoomOut" title="缩小">－</button>
+        <button type="button" id="zoomIn" title="放大">＋</button>
+        <button type="button" id="fitWidth" class="wide">适应宽度</button>
+        <button type="button" id="actualSize" class="wide">100%</button>
+        <span class="zoom-badge" id="zoomBadge">100%</span>
+      </div>
+    </div>
+
+    <div class="viewer" id="viewer" aria-label="三上期末阅读理解四大常考题型思维导图，可滚轮缩放、拖动平移">
+      <div class="stage" id="stage">
+        <img id="chart" src="三上期末阅读理解·四大常考题型.svg" alt="三上期末阅读理解四大常考题型思维导图：一、解释词语（4种方法）；二、预测（3种方法）；三、体会有新鲜感的词句；四、找中心句" draggable="false" />
+      </div>
+      <div class="viewer-loading" id="viewerLoading">正在加载思维导图…</div>
+      <div class="viewer-error" id="viewerError">
+        <span>思维导图没有加载出来，请检查图片文件是否存在。</span>
+        <a href="三上期末阅读理解·四大常考题型.svg" target="_blank" rel="noopener">点这里直接打开 SVG 图片 →</a>
+      </div>
+    </div>
+
+    <section class="summary">
+      <h2>📌 四大题型速览（点击卡片可放大查看对应部分）</h2>
+      <div class="cards">
+        <button type="button" class="card" data-view="a" style="--cc:#e8703f">
+          <h3><span class="num">一</span>解释词语（4 种方法）</h3>
+          <ul>
+            <li>拆拼法：逐字拆开组词，再组合成词义</li>
+            <li>近义词替换法：找近义词替换，代入原句检查</li>
+            <li>联系上下文：结合上下文线索推测词义</li>
+            <li>联系生活实际：联系生活体验体会词义</li>
+          </ul>
+          <p class="tip">例：争先恐后、凌乱、五彩缤纷、忐忑不安 —— 选对方法，词义才说得准。</p>
+        </button>
+        <button type="button" class="card" data-view="b" style="--cc:#d98a1c">
+          <h3><span class="num">二</span>预测（3 种方法）</h3>
+          <ul>
+            <li>根据生活经验或常识：想想生活中后面会怎样发展</li>
+            <li>根据文章内容：用「谁做了什么，结果怎么样」推结局</li>
+            <li>根据题目或插图：题目和插图都是线索</li>
+          </ul>
+          <p class="tip">常考：预测中间情节 / 预测故事结局。例：《总也倒不了的老屋》插图显示老屋坚固 → 预测不会倒下。</p>
+        </button>
+        <button type="button" class="card" data-view="c" style="--cc:#7e9a2e">
+          <h3><span class="num">三</span>体会有新鲜感的词句</h3>
+          <ul>
+            <li>找：带比喻、拟人、排比等修辞手法的句子</li>
+            <li>答题公式「手特情」：手法 → 特点 → 情感</li>
+          </ul>
+          <p class="tip">手：点出运用了什么修辞手法；特：突出了事物怎样的特点；情：表达作者怎样的情感。</p>
+        </button>
+        <button type="button" class="card" data-view="d" style="--cc:#2f8fae">
+          <h3><span class="num">四</span>找中心句</h3>
+          <ul>
+            <li>定义：能概括段落或文章主要内容的句子</li>
+            <li>段落中心句：一般在段首第一句</li>
+            <li>文章中心句：一般在首段或末段</li>
+          </ul>
+          <p class="tip">例：《富饶的西沙群岛》第 5 段首句「西沙群岛也是鸟的天下」；《美丽的小兴安岭》最后一段。</p>
+        </button>
+      </div>
+    </section>
+
+    <p class="foot-note">图表来自《三上期末阅读理解·四大常考题型》思维导图 · 滚轮缩放、拖动平移、双击复位，手机可双指缩放。</p>
+  </div>
+
+  <script>
+    (function () {
+      var W = 1895, H = 703, PAD = 18;
+      var MIN_SCALE = 0.12, MAX_SCALE = 3;
+      var viewer = document.getElementById('viewer');
+      var stage = document.getElementById('stage');
+      var chart = document.getElementById('chart');
+      var badge = document.getElementById('zoomBadge');
+      var loading = document.getElementById('viewerLoading');
+      var errorBox = document.getElementById('viewerError');
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.jump-chip'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+
+      // 四个题型在 SVG 原始坐标系（1895 × 703）中的大致范围
+      var VIEWS = {
+        all: null,
+        a: { x1: 1090, y1: 25, x2: 1852, y2: 438 },
+        b: { x1: 1090, y1: 440, x2: 1852, y2: 664 },
+        c: { x1: 10, y1: 424, x2: 720, y2: 624 },
+        d: { x1: 10, y1: 144, x2: 722, y2: 426 }
+      };
+
+      var cam = { x: 0, y: 0, scale: 1 };
+      var current = 'all';
+      var ready = false;
+
+      function vw() { return viewer.clientWidth; }
+      function vh() { return viewer.clientHeight; }
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+      function clampCam() {
+        var w = vw(), h = vh();
+        var sw = W * cam.scale, sh = H * cam.scale;
+        var m = 28;
+        if (sw <= w - 2 * PAD) cam.x = (w - sw) / 2;
+        else cam.x = clamp(cam.x, w - sw - m, m);
+        if (sh <= h - 2 * PAD) cam.y = (h - sh) / 2;
+        else cam.y = clamp(cam.y, h - sh - m, m);
+      }
+      function apply(animate) {
+        // 不用 transform: scale 放大图片（那样浏览器会按原尺寸栅格化后再拉伸，放大就发虚），
+        // 而是直接按当前倍数改变图片的布局尺寸，让浏览器按新尺寸重新渲染矢量图
+        var easing = '0.36s cubic-bezier(.22,.61,.36,1)';
+        stage.style.transition = animate
+          ? 'left ' + easing + ', top ' + easing + ', width ' + easing + ', height ' + easing
+          : 'none';
+        stage.style.left = cam.x.toFixed(2) + 'px';
+        stage.style.top = cam.y.toFixed(2) + 'px';
+        stage.style.width = (W * cam.scale).toFixed(2) + 'px';
+        stage.style.height = (H * cam.scale).toFixed(2) + 'px';
+        badge.textContent = Math.round(cam.scale * 100) + '%';
+      }
+      function setActive(key) {
+        current = key;
+        chips.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === key); });
+        cards.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-view') === key); });
+      }
+      function fitAll(animate) {
+        var w = vw(), h = vh();
+        var s = Math.min((w - 2 * PAD) / W, (h - 2 * PAD) / H);
+        cam.scale = Math.max(s, MIN_SCALE);
+        cam.x = (w - W * cam.scale) / 2;
+        cam.y = (h - H * cam.scale) / 2;
+        apply(animate);
+      }
+      function fitWidth(animate) {
+        var w = vw(), h = vh();
+        var s = Math.max((w - 2 * PAD) / W, MIN_SCALE);
+        cam.scale = s;
+        cam.x = (w - W * s) / 2;
+        var sh = H * s;
+        cam.y = sh <= h - 2 * PAD ? (h - sh) / 2 : 8;
+        apply(animate);
+      }
+      function zoomAt(factor, cx, cy) {
+        var prev = cam.scale;
+        var next = clamp(prev * factor, MIN_SCALE, MAX_SCALE);
+        if (next === prev) return;
+        var wx = (cx - cam.x) / prev, wy = (cy - cam.y) / prev;
+        cam.scale = next;
+        cam.x = cx - wx * next;
+        cam.y = cy - wy * next;
+        clampCam();
+        apply(false);
+      }
+      function goView(key, animate) {
+        if (!ready) return;
+        setActive(key);
+        if (key === 'all') { fitAll(animate); return; }
+        var b = VIEWS[key];
+        if (!b) return;
+        var w = vw(), h = vh();
+        var bw = b.x2 - b.x1, bh = b.y2 - b.y1;
+        var s = clamp(Math.min((w - 2 * PAD) / bw, (h - 2 * PAD) / bh), MIN_SCALE, MAX_SCALE);
+        // 手机屏幕窄：整节缩进去会太小，保证一个能看清字的最小放大倍数，再左右拖动看全
+        var narrow = w < 760;
+        if (narrow) s = Math.max(s, 0.85);
+        cam.scale = s;
+        if (narrow && bw * s > w - 2 * PAD) {
+          // 右侧分支（一、二）标题在左，先对齐左边；左侧分支（三、四）标题在右，先对齐右边
+          var headerLeft = (key === 'a' || key === 'b');
+          cam.x = headerLeft ? (PAD - b.x1 * s) : (w - PAD - b.x2 * s);
+        } else {
+          cam.x = w / 2 - ((b.x1 + b.x2) / 2) * s;
+        }
+        cam.y = h / 2 - ((b.y1 + b.y2) / 2) * s;
+        clampCam();
+        apply(animate);
+      }
+      function actualSize(animate) {
+        var w = vw(), h = vh();
+        var wx = (w / 2 - cam.x) / cam.scale;
+        var wy = (h / 2 - cam.y) / cam.scale;
+        cam.scale = 1;
+        cam.x = w / 2 - wx;
+        cam.y = h / 2 - wy;
+        clampCam();
+        apply(animate);
+      }
+
+      /* ---------- 图片加载 ---------- */
+      function onReady() {
+        if (ready) return;
+        ready = true;
+        loading.style.display = 'none';
+        fitAll(false);
+      }
+      if (chart.complete && chart.naturalWidth) onReady();
+      chart.addEventListener('load', onReady);
+      chart.addEventListener('error', function () {
+        loading.style.display = 'none';
+        errorBox.style.display = 'flex';
+      });
+
+      /* ---------- 按钮、题型跳转 ---------- */
+      document.getElementById('zoomIn').addEventListener('click', function () {
+        zoomAt(1.25, vw() / 2, vh() / 2);
+        setActive('custom');
+      });
+      document.getElementById('zoomOut').addEventListener('click', function () {
+        zoomAt(1 / 1.25, vw() / 2, vh() / 2);
+        setActive('custom');
+      });
+      document.getElementById('fitWidth').addEventListener('click', function () {
+        setActive('custom');
+        fitWidth(true);
+      });
+      document.getElementById('actualSize').addEventListener('click', function () {
+        setActive('custom');
+        actualSize(true);
+      });
+      chips.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-view');
+          goView(key, true);
+          if (window.innerWidth < 900) viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+      cards.forEach(function (c) {
+        c.addEventListener('click', function () {
+          var key = c.getAttribute('data-view');
+          goView(key, true);
+          viewer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      /* ---------- 滚轮缩放 ---------- */
+      viewer.addEventListener('wheel', function (e) {
+        if (!ready) return;
+        e.preventDefault();
+        var r = viewer.getBoundingClientRect();
+        var f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+        zoomAt(f, e.clientX - r.left, e.clientY - r.top);
+        setActive('custom');
+      }, { passive: false });
+
+      viewer.addEventListener('dblclick', function (e) {
+        if (!ready) return;
+        setActive('all');
+        fitAll(true);
+      });
+
+      /* ---------- 拖动、双指缩放 ---------- */
+      var pointers = new Map();
+      var drag = null, pinch = null;
+      function rel(e) {
+        var r = viewer.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+      function distOf(pts) {
+        return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+      function applyPinch() {
+        var pts = Array.from(pointers.values());
+        if (pts.length < 2 || !pinch) return;
+        var d = distOf(pts);
+        if (!d) return;
+        var mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        var next = clamp(pinch.scale * d / pinch.d0, MIN_SCALE, MAX_SCALE);
+        cam.scale = next;
+        cam.x = mid.x - pinch.wx * next;
+        cam.y = mid.y - pinch.wy * next;
+        clampCam();
+        apply(false);
+      }
+      viewer.addEventListener('pointerdown', function (e) {
+        if (!ready) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        var p = rel(e);
+        pointers.set(e.pointerId, p);
+        try { viewer.setPointerCapture(e.pointerId); } catch (err) {}
+        if (pointers.size === 1) {
+          drag = { x: p.x, y: p.y, cx: cam.x, cy: cam.y, moved: false };
+          pinch = null;
+        } else if (pointers.size === 2) {
+          var pts = Array.from(pointers.values());
+          var mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+          pinch = { d0: distOf(pts), scale: cam.scale, wx: (mid.x - cam.x) / cam.scale, wy: (mid.y - cam.y) / cam.scale };
+          drag = null;
+        }
+      });
+      viewer.addEventListener('pointermove', function (e) {
+        if (!pointers.has(e.pointerId)) return;
+        var p = rel(e);
+        pointers.set(e.pointerId, p);
+        if (pointers.size >= 2 && pinch) {
+          applyPinch();
+          setActive('custom');
+          return;
+        }
+        if (drag) {
+          var dx = p.x - drag.x, dy = p.y - drag.y;
+          if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 3) {
+            drag.moved = true;
+            viewer.classList.add('dragging');
+          }
+          cam.x = drag.cx + dx;
+          cam.y = drag.cy + dy;
+          clampCam();
+          apply(false);
+          if (drag.moved) setActive('custom');
+        }
+      });
+      function endPointer(e) {
+        if (pointers.has(e.pointerId)) pointers.delete(e.pointerId);
+        if (pointers.size === 1) {
+          var p = Array.from(pointers.values())[0];
+          drag = { x: p.x, y: p.y, cx: cam.x, cy: cam.y, moved: false };
+          pinch = null;
+        } else if (pointers.size === 0) {
+          drag = null;
+          pinch = null;
+          viewer.classList.remove('dragging');
+        } else if (pointers.size >= 2) {
+          var pts = Array.from(pointers.values());
+          var mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+          pinch = { d0: distOf(pts), scale: cam.scale, wx: (mid.x - cam.x) / cam.scale, wy: (mid.y - cam.y) / cam.scale };
+          drag = null;
+        }
+      }
+      viewer.addEventListener('pointerup', endPointer);
+      viewer.addEventListener('pointercancel', endPointer);
+
+      window.addEventListener('resize', function () {
+        if (!ready) return;
+        if (current === 'all') { fitAll(false); return; }
+        if (current === 'custom') { clampCam(); apply(false); return; }
+        goView(current, false);
+      });
+    })();
+  </script>
+</body>
+</html>
